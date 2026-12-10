@@ -1,0 +1,46 @@
+# DEVCORE — repository ignores
+
+# Build output
+dist/
+build/
+*.egg-info/
+__pycache__/
+*.pyc
+.venv/
+
+# OS / editor
+.DS_Store
+Thumbs.db
+.idea/
+.vscode/
+*.swp
+
+# Local research clones (never committed)
+_research/
+upstream-clones/
+
+# Roblox / engine artifacts
+*.rbxl
+*.rbxlx
+*.rbxm
+*.rbxmx
+sourcemap.json
+packages/
+Library/
+Temp/
+obj/
+
+# 3D intermediates
+*.blend1
+*.blend2
+*.fbx~
+*.tga
+*.exr
+
+# Local env / secrets
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+secrets/
