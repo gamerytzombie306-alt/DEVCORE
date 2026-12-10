@@ -1,0 +1,43 @@
+{
+  "tool": "heretic",
+  "upstream_repo": "https://github.com/p-e-w/heretic",
+  "license": "AGPL-3.0-or-later",
+  "status": "archived (2026-11-28), read-only",
+  "last_release": "v2.1.0 (2026-11-08)",
+  "commit": "4f89482c0d63f2552a582215939910f9f45a3e5f",
+  "package": "heretic-llm (PyPI)",
+  "python_req": ">=3.10",
+  "pytorch_req": ">=2.6",
+  "methods": [
+    "ARA (Arbitrary-Rank Ablation, default v2+)",
+    "Classic Abliteration (M1)"
+  ],
+  "optimizer": "Optuna TPE",
+  "configs": [
+    "default (refusal suppression)",
+    "noslop",
+    "nohumor",
+    "nosyco",
+    "emotions",
+    "terse",
+    "classifier",
+    "piqa"
+  ],
+  "hardware": "GPU strongly recommended (CUDA/ROCm); CPU fallback for tiny models only",
+  "quantization": "4-bit via bitsandbytes (--quantization)",
+  "output": "merged model or LoRA adapter; optional HF upload with reproduce.json",
+  "models_supported": "dense, multimodal, MoE, hybrid (Qwen3.5, etc.)",
+  "community_forks": [
+    "JianJjian/heretic",
+    "Aatif-qmr/heretic",
+    "akillness/jeo-skills (skill)"
+  ],
+  "related_tools": [
+    "Abliterix",
+    "ErisForge",
+    "DECCP",
+    "Atomic Chat (GGUF runner)"
+  ],
+  "mark_kashef_unlock": "YouTube video Nov 18 2026; Gumroad free skill; wraps Heretic for local model decensoring",
+  "research_date": "2026-12-10"
+}

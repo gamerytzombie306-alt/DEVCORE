@@ -13,7 +13,8 @@ modes and verification requirements.
 
 **Contents:** 40 skills — 28 original, 12 imported with full provenance —
 plus 34 shared reference documents, validation tooling and a catalogue of 60
-verified upstream sources.
+verified upstream sources. A separate `model-lab/` module adds Heretic/model
+behaviour tooling.
 
 ---
 
@@ -107,6 +108,24 @@ say “use the `<skill-id>` skill”.
 | Imported | 12 | Curated upstream skills, pristine and attributed |
 
 The full, generated list is [SKILL_INDEX.md](SKILL_INDEX.md).
+
+### model-lab module (separate from the 40 skills)
+
+`model-lab/` is a standalone operational module for local open-weight models
+and Heretic-style behavior editing (abliteration / arbitrary-rank ablation).
+It contains CLI tools (`check_deps.py`, `discover_models.py`,
+`prepare_experiment.py`) plus references and templates. It is deliberately not
+installed into `.opencode/skills/`.
+
+### V2 documentation
+
+- [V2_ROADMAP.md](V2_ROADMAP.md) — what V2 adds and its domains.
+- [SKILL_CATALOG.md](SKILL_CATALOG.md) — skill catalog.
+- [SECURITY_SKILLS.md](SECURITY_SKILLS.md), [CREATIVE_SKILLS.md](CREATIVE_SKILLS.md), [VIDEO_PRODUCTION_SKILLS.md](VIDEO_PRODUCTION_SKILLS.md) — planned domains.
+- [TEST_REPORT.md](TEST_REPORT.md) — test evidence and blocked items.
+- [SOURCE_PROVENANCE.md](SOURCE_PROVENANCE.md), [REJECTED_CANDIDATES.md](sources/rejected-candidates.md) — source decisions.
+- [INSTALLATION_GUIDE.md](INSTALLATION_GUIDE.md) — installation.
+- [LICENSE_AUDIT.md](LICENSE_AUDIT.md) — licence summary.
 
 ## Repository map
 

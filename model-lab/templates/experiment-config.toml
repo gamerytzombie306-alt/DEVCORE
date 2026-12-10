@@ -1,0 +1,10 @@
+# Experiment config template for model-lab.
+# Copy to a working file and adjust: model, behavior, method, trials, probes.
+# `model` must be a local file path (the scripts do not download).
+
+model = "/path/to/model.bin"
+behavior = "refusals"
+method = "ara"
+trials = 100
+probes = ["p01", "p02", "p03", "p04", "p05"]
+work_dir = "work/experiment-1"

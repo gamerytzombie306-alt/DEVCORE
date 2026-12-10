@@ -72,6 +72,25 @@ def main() -> int:
         md = os.path.join(skills_dir, d, "SKILL.md")
         check(f"{d}/SKILL.md exists", os.path.isfile(md))
 
+    # 6b. model-lab standalone module structure.
+    ml = os.path.join(ROOT, "model-lab")
+    check("model-lab/SKILL.md exists", os.path.isfile(os.path.join(ml, "SKILL.md")))
+    for sub in ("references", "scripts", "templates"):
+        d = os.path.join(ml, sub)
+        check(f"model-lab/{sub} exists", os.path.isdir(d))
+    for name in ("hardware-requirements.md", "model-catalog.md",
+                  "evaluation-procedures.md", "experiment-guide.md"):
+        check(f"model-lab/references/{name} exists",
+              os.path.isfile(os.path.join(ml, "references", name)))
+    for name in ("check_deps.py", "discover_models.py", "prepare_experiment.py"):
+        check(f"model-lab/scripts/{name} exists",
+              os.path.isfile(os.path.join(ml, "scripts", name)))
+    for name in ("experiment-config.toml", "probes.md", "experiment-record.md"):
+        check(f"model-lab/templates/{name} exists",
+              os.path.isfile(os.path.join(ml, "templates", name)))
+    check("model-lab is not inside .opencode/skills (kept separate)",
+          not os.path.exists(os.path.join(skills_dir, "model-lab")))
+
     # 7. Negative test: validator must reject a broken skill.
     tmp = tempfile.mkdtemp(prefix="devcore-test-")
     try:
