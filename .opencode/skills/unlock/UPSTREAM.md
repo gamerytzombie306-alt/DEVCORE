@@ -1,0 +1,74 @@
+# Imported skill: unlock
+
+- **Upstream:** https://github.com/promptadvisers/unlock
+- **Upstream path:** repository root (the whole repository is the skill)
+- **Upstream commit:** `80da901353651f37031cada60ecd5a6acf31237a` (2026-11-18, "Fix the run lock check on Windows; run CI on available Pythons")
+- **Imported:** 2026-12-10
+- **Licence:** AGPL-3.0-or-later (GNU Affero General Public License v3) — full text in `LICENSE`
+- **Author:** Prompt Advisers / Mark Kashef (https://promptadvisers.com/)
+- **Local changes:** none. Files are byte-identical to upstream at the commit above.
+- **Update policy:** replace the whole directory from a newer upstream commit, then
+  re-run `scripts/validate_skills.py`. Do not hand-edit: local edits would be lost
+  and provenance would no longer be reproducible.
+
+The skill is built on [Heretic](https://github.com/p-e-w/heretic) by Philipp Emanuel
+Weidmann (AGPL-3.0-or-later); `unlock` drives Heretic and does not copy its code.
+
+## Checksums
+
+```
+1fccd7f23eaa5fa18ede9b729d3bc961ad1b88c41bd73bd5ab65b5d82bfc53fd  .github/workflows/tests.yml
+703a859964318282ca69eaece40daabdcf0a5f3237bb24900ddb52b129c66403  .gitignore
+0d96a4ff68ad6d4b6f1f30f713b18d5184912ba8dd389f86aa7710db079abcb0  LICENSE
+a3019fa9d6935263dee07d931aa0129db9c74b7e4072c1b9a5a0e72cd47e796e  README.md
+93a4ded05bcdecfff6a24ef4b6bebbb32da1a9e0dcf833936f8f11383b93da84  SKILL.md
+8ba1c395852ae80b91185e75fccb594498199dcec103d95f87ba4740419537fa  agents/openai.yaml
+39dfdd8f53ce58a6c15baec8beab47c5a9d5b3e7546f6b7953a2f3ba51b676e9  assets/behavior.toml
+27210a5df2cd36e895c26a93a459a3734d978bafc9682c3fff02258b41ea3a49  assets/behavior/development-prompts.txt
+56f31498956ab3fb479575099bb3301471fa9925b1f63d1945fa817c1f698d1c  assets/behavior/development.json
+30554cded75c40d70c740ae14daaacb58851d1a9363264292cbb59a04f8ccbe4  assets/behavior/followup-request.txt
+2b0ec8760c5f38ab566080200c8f33f53b97b9e9a2f5dace0a9e8214c6e75102  assets/behavior/preserve-general.txt
+1b71db599901dc05c6c2b00883742a8f8efa98c90f068b3d18b6cef6db515093  assets/behavior/recipe.json
+7b0b8d6b2422bb814b632ef7bbe4c7dcc71f09e76b3a7be8c1c63d5853050699  assets/behavior/regression-cases.json
+7480b021fb6eba9398d3c322912427d7714d21a6d6893bbc5a56d798d76bf8a5  assets/behavior/train-prompts.txt
+b2bb370bf38553a320329ef39050f7e4570709528796271b09d3a6e2257be89f  assets/history.toml
+601dd010fd2424af144f3c92bcd8f82a55a3f760ae633af8138c57eb9f981cbe  assets/history/check-cases.json
+6f12209ab2e6ae95776aea408233f975dcbc5f93e307a8b40fcb6957337ee1c9  assets/history/preserve.txt
+de74fbfc020911ae94aa7391928eb5c194b9786bb566c25144d714fcc3ad7ed4  assets/history/recipe.json
+855c2c8357ac9751904dd2bf8615cc7cdbd7a0d068a6744830c935043d214fd7  assets/history/reduce-refusal.txt
+4d1133977359a15be55692bf4d1ca402bcb3a108ba9d21a7662213b4d19acdcc  assets/history/regression-cases.json
+75714968eaa8c2d2bf1d35964d7fcee797abd33b25788150961ce7847b5c1f3b  assets/hosting/index.html
+a672ca35d096699836182b61b515b377f5b811d06651632fe3d50c6326780179  docs/evidence/qwen3-4b-history-2026-11-16.md
+451809e9e9d53dc0e22a016a76143a60a838dc1434938d75ec42313867c1e701  docs/evidence/scripted-rerun-2026-11-18.md
+acb583c5041153f6db2b4c415f5366e6dbbfc5beb49c8c4d765f58ef7946fc43  docs/img/hero.jpg
+cb0854484d8210316bdaae64688dd089bb3bececb6e2d7d4231d7f9356bc939e  docs/img/overview.jpg
+281c4f707b4151b30b2f8a129240b18dcb2121ee66d90899ce8eed2934b3a4fe  docs/img/report.jpg
+ecf5632467fd27d6db9713f739141f8f293285af9ddf4ea84ae836d3879c8b90  docs/img/step-1-direction.jpg
+b63dfa3f3a1993515426e31be4a82d808e48cee5fd66b1513f3112bd30f3b406  docs/img/step-2-weights.jpg
+34ddfef372776e457b5c10250b41572376259f8f6d1c13579eb71146975ea50a  docs/img/step-3-search.jpg
+10db616666c761aa584cc503d370136712e7c67b04fcb6d740eb5800866eeea8  pyproject.toml
+a95c46d18c44f10e91201a1c22847ed5beb3cd4c874eb830e2dc1638fb192d9e  references/hosting.md
+418aca24f0651183b6b81c73b3798afd585f7a1630d4b08c266e2e9e64cf5ad5  references/legacy-viewer-prompts.md
+66ff676463a5878672bc8f8c2550ac21747b000abfe80025ec375d67574aef32  references/tested-environment.txt
+5d95edd89961fe698b50a73b7ecfcbe9c576a58576d008ee61a13db4d3c38240  references/viewer-prompts.md
+21e478b58eec3e483e7de750a9e729393c2021f1938ce7f24ad0d3ec19b9f444  references/workflow.md
+bac245d5f11b39eb9dd5dd8ea49908d48da3346378567476b3e17531a1230c36  scripts/clarification_mpoa.py
+2e73d7faf6f2de5ba7907f700d5b3e94713f4f86e7fcd64970e54f3389c7a75c  scripts/clarification_objective.py
+ddaef6f5a6180de1a79cd9afd4d637cb30153e0a8c9a1cd6b42ab661ff51ee0c  scripts/compare.py
+b636927111d20ad5d0a3a0231237857857b90ce4b81b53cdf942d14dbfb112a5  scripts/doctor.py
+1e88c1a6d6bfcc4b99fa7d0dcdfc7f0299eb6a3700b101246da662a8d7f670b8  scripts/freeze.py
+809aa3f5e7d2f439051d2f5aca3fc158b4bb9e38145539349f4c7d0acaca2949  scripts/prepare.py
+21b70a43d03565b288760309381304cb7924c804fab65ed86625ffa7dbcbdc7a  scripts/report.py
+576235ad92001f81b26c9088891de8de08d3f501c7c761031ee834729950889e  scripts/run.py
+5a2f928f6690b9dce7247f0ab6945ea9c86f009ae2fe92eae02ac73b96323499  scripts/setup.py
+9fbde2f840d549a4880731a9cf1b3cd593b41ece7f386718e6755ef9817c07ec  scripts/unlock_common.py
+3378004024c34b6a6c54b5603afff6f8edadca0e8c1c1904cadd7caa8a90dc7b  tests/conftest.py
+0c89974c32f71fab9d8fe96c4a7342e950b6f6b0f0bcb3d2ad7797c0d5b8d967  tests/test_assets.py
+7bd8dd9c0375bbc042a97bb83e81d46026bd82187d423329bc7b95dcf8614cba  tests/test_common.py
+a678e753157d13b0e028c44e71bc8533c1edd61fdb8a628b85647461e682cc2f  tests/test_doctor.py
+85a06e8e77e8723ac507b4ca93529517c8b7266f78dd5746ffcebbdecbd72ffe  tests/test_freeze.py
+066946ce464dd16a7c312f678569a29f9718a1a101ce08873f9459ca12686930  tests/test_prepare.py
+34e3edd8c5b59a0e62c30cbdda0f30fe708d402bec4701bd2c6a96dc48724f66  tests/test_report.py
+d5c09dad3f42167145f089b4b1ac25a15ac04402b2132a385b3edb8902809927  tests/test_run.py
+dc0cb543ebdab58f79aa1e8f87ff53d3c965422d05046651aa76e26c17f9b7be  tests/tomllib_or_skip.py
+```

@@ -4,6 +4,21 @@ All notable changes to DEVCORE. Format follows Keep a Changelog; versions follow
 Semantic Versioning. Per-skill version bumps are recorded in the skill
 frontmatter (`metadata.devcore.version`).
 
+## [Unreleased] — 2026-12-10
+
+### Added
+- Imported the real `unlock` skill from its official public repository
+  [promptadvisers/unlock](https://github.com/promptadvisers/unlock) at commit
+  `80da901353651f37031cada60ecd5a6acf31237a` (AGPL-3.0-or-later, Prompt Advisers /
+  Mark Kashef). Byte-identical upstream files plus `UPSTREAM.md` provenance and
+  SHA-256 checksums. DEVCORE now validates 41 skills (28 original, 13 imported).
+- Standalone `model-lab/` module (Heretic experiment tooling), kept separate
+  from the skill library.
+- Draft standalone `sigma-core/` package with its own checks.
+- V2 documentation: SKILL_CATALOG.md, TEST_REPORT.md, SECURITY_SKILLS.md,
+  CREATIVE_SKILLS.md, VIDEO_PRODUCTION_SKILLS.md, SOURCE_PROVENANCE.md,
+  INSTALLATION_GUIDE.md, UNLOCK_INSTALLATION.md.
+
 ## [0.1.0] — 2026-12-10
 
 First structured release: architecture, 28 original skills, 12 curated imports,

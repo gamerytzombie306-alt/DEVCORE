@@ -4,8 +4,8 @@ Every source consulted for DEVCORE, with licence, maintenance signal,
 import decision and the reason. Generated from `sources/source-status.csv`
 by `scripts/build_catalog.py`.
 
-- Sources verified: **60** (2026-12-10)
-- Repositories imported from: **7**
+- Sources verified: **61** (2026-12-10)
+- Repositories imported from: **8**
 - Sources catalogued but not imported: **51**
 - Sources rejected: **2**
 
@@ -25,6 +25,7 @@ secondary signal only.
 | [gamedev-skills/awesome-gamedev-agent-skills](https://github.com/gamedev-skills/awesome-gamedev-agent-skills) | Apache-2.0 | roblox-networking game-feel | 2026-12-07 | Apache-2.0; includes executable references only as docs; no install scripts in imported skills. |
 | [obra/superpowers](https://github.com/obra/superpowers) | MIT | systematic-debugging verification-before-completion | 2026-11-03 | MIT; includes shell helpers for debugging; not executed by DEVCORE. |
 | [phuryn/pm-skills](https://github.com/phuryn/pm-skills) | MIT | create-prd | 2026-11-08 | MIT; single SKILL.md, no dependencies. |
+| [promptadvisers/unlock](https://github.com/promptadvisers/unlock) | AGPL-3.0 | unlock | 2026-11-18 | AGPL-3.0 copyleft; keep LICENSE + attribution. Scripts edit local models via Heretic; no install hooks, no network calls beyond git clone of Heretic during setup. |
 
 ## Rejected
 

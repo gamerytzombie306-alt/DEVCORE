@@ -1,7 +1,7 @@
 # TEST_REPORT
 
 Date: 2026-12-10
-Scope: DEVCORE repository, including the new `model-lab` module.
+Scope: DEVCORE repository, including the imported `unlock` skill, the `model-lab` module and `sigma-core`.
 
 Legend for each result: **IMPLEMENTED** (test executed, passed), **AUTOMATED TESTED**
 (a test in `tests/` ran and passed), **MANUALLY VERIFIED** (observed by the agent
@@ -12,12 +12,12 @@ without a scripted test), **BLOCKED** (cannot run in this environment), **NOT TE
 
 | Suite | Result | Evidence |
 | --- | --- | --- |
-| `python3 scripts/validate_skills.py` | 40 skills, 0 errors, 0 warnings | `skills: 40 (original: 28, imported: 12)` + `OK: 40 skills validated, 0 warning(s)` |
-| `python3 scripts/check_links.py` | 111 local links, 0 broken | `local links checked: 111, remote checked: 0, broken: 0, skipped upstream-external: 1` |
-| `python3 scripts/scan_secrets.py` | 269 files scanned, 0 findings | `files scanned: 269, findings: 0` |
+| `python3 scripts/validate_skills.py` | 41 skills, 0 errors, 0 warnings | `skills: 41 (original: 28, imported: 13)` + `OK: 41 skills validated, 0 warning(s)` |
+| `python3 scripts/check_links.py` | 130 local links, 0 broken | `local links checked: 130, remote checked: 0, broken: 0, skipped upstream-external: 1` |
+| `python3 scripts/scan_secrets.py` | 323 files scanned, 0 findings | `files scanned: 323, findings: 0` |
 | `python3 scripts/build_index.py --check` | up to date | `SKILL_INDEX.md is up to date` |
 | `python3 scripts/build_catalog.py --check` | up to date | `SOURCE_CATALOG.md is up to date` |
-| `python3 tests/test_devcore.py` | 134 passed, 0 failed | `134 passed, 0 failed` |
+| `python3 tests/test_devcore.py` | 154 passed, 0 failed | `154 passed, 0 failed` |
 
 The self-test includes: `py_compile` on every Python file, structural skill
 checks (SKILL.md presence, frontmatter), structural checks for the
@@ -43,6 +43,24 @@ check script requires no third-party tools.
 | --- | --- | --- |
 | `sigma-core/scripts/run_checks.sh` | IMPLEMENTED | `All SIGMA checks passed.` — compileall of `sigma`, `tests`, `scripts`; `unittest` discovery of `tests`; skill self-audit of the 5 bundled sigma skills (all `approved`, 0 quarantined); CLI smoke with mock executor (`audit`, `models seed`, `run`). |
 
+## unlock skill (imported 2026-12-10)
+
+Source: https://github.com/promptadvisers/unlock, commit
+`80da901353651f37031cada60ecd5a6acf31237a`, AGPL-3.0-or-later.
+Installed at `.opencode/skills/unlock/` (54 upstream files + `UPSTREAM.md`).
+
+| Check | Result | Evidence |
+| --- | --- | --- |
+| DEVCORE discovers it | AUTOMATED TESTED | `validate_skills.py`: 41 skills (28 original, 13 imported), 0 errors; `SKILL_INDEX.md` lists `unlock`; `UPSTREAM.md` checksums verified by the validator (54 files). |
+| Instructions load | AUTOMATED TESTED | `SKILL.md` frontmatter `name: unlock` parses; body read and contains the 5-command workflow and the non-negotiable rules. |
+| Dependencies identified | MANUALLY VERIFIED | `doctor.py` on this machine: `git 2.56.1, uv missing, python 3.14.10`; Heretic not set up; Qwen3-4B not downloaded (8.0 GB). Requires git, uv, Python 3.11+, PyTorch/transformers/Heretic (installed by `setup.py`). |
+| Machine compatibility check | MANUALLY VERIFIED (correctly BLOCKED) | `doctor.py` verdict: **BLOCKED** — no GPU, only 1.1 GB free (needs ~24.5 GB), `uv` missing. Exit code 2. |
+| Upstream test suite | AUTOMATED TESTED (29/32) | `pytest 9.2.0`: 29 passed; 3 failed only in `test_prepare.py` because `prepare.py`'s disk guard rejects this machine (1.0 GB free vs ~24.5 GB needed). Excluding `test_prepare.py`: 29/29 pass. |
+| Heretic edit end-to-end | BLOCKED | No `uv`, no torch/heretic, no GPU, insufficient disk. Not attempted, not claimed. |
+| Experiment preparation | BLOCKED (real model) | `prepare.py` runs and correctly refuses: "Not enough free disk". Unit-level prepare tests are the 3 disk-blocked cases above. No model was downloaded. |
+| model-lab intact | AUTOMATED TESTED | `test_devcore.py` model-lab structure checks pass; `model-lab/` files unchanged. |
+| Existing 40 skills intact | AUTOMATED TESTED | 41 skills validate with 0 errors; full `check_all.sh` passes (154 tests). |
+
 ## Blocked tests (cannot run in this environment)
 
 | Test | Reason |
@@ -62,7 +80,7 @@ check script requires no third-party tools.
 
 ## Summary
 
-- Automated suites: **134 passed, 0 failed**.
+- Automated suites: **154 passed, 0 failed**.
 - Behavioural checks of the new `model-lab` scripts: all run as designed
   (one clean failure expected due to missing dependencies).
 - Claims of "uncensored" model behavior: **NOT TESTED** for any model; the

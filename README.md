@@ -11,7 +11,7 @@ modes and verification requirements.
 
 **Repository:** <https://github.com/gamerytzombie306-alt/DEVCORE>
 
-**Contents:** 40 skills — 28 original, 12 imported with full provenance —
+**Contents:** 41 skills — 28 original, 13 imported with full provenance —
 plus 34 shared reference documents, validation tooling and a catalogue of 60
 verified upstream sources. A separate `model-lab/` module adds Heretic/model
 behaviour tooling.
@@ -109,7 +109,7 @@ say “use the `<skill-id>` skill”.
 
 The full, generated list is [SKILL_INDEX.md](SKILL_INDEX.md).
 
-### model-lab module (separate from the 40 skills)
+### model-lab module (separate from the skills)
 
 `model-lab/` is a standalone operational module for local open-weight models
 and Heretic-style behavior editing (abliteration / arbitrary-rank ablation).

@@ -1,7 +1,7 @@
 # V2_ROADMAP
 
 DEVCORE V2 — Maximum Capability Expansion
-Status: IN PROGRESS (model-lab module added; domains A-D and the /unlock skill blocked on archive acquisition)
+Status: IN PROGRESS (unlock skill installed from its official GitHub repo; model-lab module added; domains A-D pending)
 
 ## What V2 preserves from V1
 - All 28 original skills (roblox-master-engineer, game-retention-engineer, release-verifier, etc.)
@@ -51,10 +51,11 @@ The agent selects only the necessary skills per mode; lazy-loaded references kee
   INSTALLATION_GUIDE.md.
 - `sigma-core/` draft standalone package (MIT) with its own checks.
 
-## Blocked items (require the /unlock archive or hardware)
+## Blocked items (require hardware or the user's machine)
 
-- /unlock skill (Gumroad purchase) — archive not provided.
-- Heretic end-to-end run — no PyTorch/GPU/heretic CLI in this environment.
+- /unlock end-to-end model edit — the skill is installed, but this environment has
+  no GPU, 1.0 GB free disk (recipe needs ~24.5 GB) and no `uv`; see TEST_REPORT.md.
+- Heretic end-to-end run outside /unlock — no PyTorch/GPU/heretic CLI in this environment.
 - Blender animation/video render — Blender not installed.
 - Model ablation for Qwen — model file not present; downloads require explicit user approval.
 

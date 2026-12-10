@@ -21,6 +21,24 @@ cp -R /path/to/DEVCORE/.opencode/skills/* ~/.config/opencode/skills/
 
 Claude Code: copy into `~/.claude/skills/` or `.claude/skills/`.
 
+## unlock skill (imported, AGPL-3.0)
+
+`unlock` is the real Mark Kashef / Prompt Advisers skill, imported byte-identical
+from https://github.com/promptadvisers/unlock (commit `80da901`) with its AGPL
+licence and attribution preserved.
+
+```bash
+cp -R /path/to/DEVCORE/.opencode/skills/unlock /path/to/your-project/.opencode/skills/
+# or for Claude Code / Codex:
+cp -R /path/to/DEVCORE/.opencode/skills/unlock ~/.claude/skills/unlock
+cp -R /path/to/DEVCORE/.opencode/skills/unlock ~/.codex/skills/unlock
+```
+
+Requirements: `git`, `uv`, Python 3.11+, and enough disk (a full model copy plus
+~5 GB). `python3 .opencode/skills/unlock/scripts/doctor.py` checks the machine
+before anything is downloaded. The skill edits only local downloadable models
+with Heretic; it does not unlock hosted chatbots or bypass account controls.
+
 ## model-lab module
 
 The `model-lab/` directory is a standalone module (deliberately separate from

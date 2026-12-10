@@ -59,3 +59,4 @@ pytest-dev/pytest,https://github.com/pytest-dev/pytest,security-testing,MIT,2026
 gitleaks/gitleaks,https://github.com/gitleaks/gitleaks,security-testing,MIT,2026-10-23,32k,200,various,CATALOGUED,,,2026-12-10
 aquasecurity/trivy,https://github.com/aquasecurity/trivy,security-testing,Apache-2.0,2026-12-09,40k,200,various,CATALOGUED,,,2026-12-10
 juice-shop/juice-shop,https://github.com/juice-shop/juice-shop,security-testing,MIT,2026-12-08,15k,200,various,CATALOGUED,,,2026-12-10
+promptadvisers/unlock,https://github.com/promptadvisers/unlock,model-lab,AGPL-3.0,2026-11-18,,200,Agent Skills (SKILL.md + scripts + references + assets),IMPORTED,unlock,"AGPL-3.0 copyleft; keep LICENSE + attribution. Scripts edit local models via Heretic; no install hooks, no network calls beyond git clone of Heretic during setup.",2026-12-10

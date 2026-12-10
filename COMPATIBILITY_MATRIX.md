@@ -4,7 +4,9 @@ Agent and platform compatibility for DEVCORE V2 skills.
 
 | Skill | OpenCode | Claude Code | agent-skills | Browser/tool deps | Network deps |
 | --- | --- | --- | --- | --- | --- |
-| `<id>` | yes | yes | yes | none | none |
+| `unlock` | yes | yes | yes | git, uv, Python 3.11+, PyTorch/transformers/Heretic installed by `setup.py` | Hugging Face model download (user-confirmed), Heretic source clone during setup |
+| `roblox-networking` | yes | yes | yes | none | none |
+| `game-feel` | yes | yes | yes | none | none |
 
 Rules:
 - `compatibility` in frontmatter is informational; the format is what matters.

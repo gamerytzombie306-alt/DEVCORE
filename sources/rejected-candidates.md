@@ -23,11 +23,15 @@ Rejected candidates remain listed here with reasons; they are never silently dro
 | stabilityai/TripoSR | 404 at original path; project moved to VAST-AI-Research/Trip. | 2026-12-10 | — |
 | hyperframes/hyperframes | No licence, low activity, could not verify project identity. | 2026-12-10 | HTTP 200 |
 
-## Unavailable products (cannot be evaluated)
+## Products resolved through another legitimate channel
 
-| Product | Reason | Checked | Verified via |
+| Product | Outcome | Checked | Verified via |
 | --- | --- | --- | --- |
-| /unlock skill (Gumroad, free product) | The Gumroad download requires authentication; the archive is not available in this environment. The skill content cannot be inspected, so it is not imported and not copied. | 2026-12-10 | Gumroad checkout requires login. |
+| /unlock skill (Gumroad, free product) | The Gumroad checkout requires authentication, but the same skill is published by the author's org on GitHub. Imported from https://github.com/promptadvisers/unlock at commit `80da901353651f37031cada60ecd5a6acf31237a` (AGPL-3.0-or-later). | 2026-12-10 | Official repo cloned over HTTPS; README matches the video and the promptadvisers.com article. |
+
+The Gumroad bundle also contains a 28-page setup guide and the video prompts that
+are not in the GitHub repository. Those extras are not installed; the user can
+provide the Gumroad ZIP if they want them added.
 
 Notes:
 - Heretic (https://github.com/p-e-w/heretic) was researched but not imported; it is AGPL-3.0-or-later, and the research record is in `sources/heretic-research.json`. The `model-lab` module documents Heretic workflows without importing them.
