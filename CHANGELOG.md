@@ -67,6 +67,11 @@ Byte-identical imports with `UPSTREAM.md` provenance and checksums:
 - Documentation: README, INSTALLATION, AI_INSTRUCTIONS, CONTRIBUTING, SECURITY,
   LICENSES, SOURCE_CATALOG, SKILL_INDEX.
 
+### Published
+
+- <https://github.com/gamerytzombie306-alt/DEVCORE> — public, tag `v0.1.0`,
+  verified via the GitHub API on 2026-12-10.
+
 ### Known limitations
 
 - Imported skills may reference sibling upstream skills not shipped here; these

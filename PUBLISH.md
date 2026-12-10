@@ -1,13 +1,15 @@
 # PUBLISH
 
-The repository is complete and validated locally. Publication needs one thing this
-environment does not have: an authenticated GitHub account.
+## Published
 
-## Why it stopped here
+- URL: <https://github.com/gamerytzombie306-alt/DEVCORE>
+- Visibility: public
+- Default branch: `main`
+- Tag: `v0.1.0`
+- Verified: 2026-12-10 — HTTP 200, 154 tracked files, 40 skill directories.
 
-`gh auth status` reports no logged-in host, no `GH_TOKEN`/`GITHUB_TOKEN` is set,
-and there is no stored credential. Creating a repository on your account without
-your authorisation is not something this agent can or should do.
+The steps below are kept for re-publication (fork, mirror, or a new owner) and
+for the record of what was executed.
 
 ## One-time authentication
 

@@ -9,6 +9,8 @@ Agent Skills–compatible coding agent. It is not a prompt dump: every original
 skill defines triggers, a workflow, expected outputs, a quality checklist, failure
 modes and verification requirements.
 
+**Repository:** <https://github.com/gamerytzombie306-alt/DEVCORE>
+
 **Contents:** 40 skills — 28 original, 12 imported with full provenance —
 plus 34 shared reference documents, validation tooling and a catalogue of 60
 verified upstream sources.
@@ -38,7 +40,7 @@ verified upstream sources.
 ### OpenCode (project-level)
 
 ```bash
-git clone <this-repository> DEVCORE
+git clone https://github.com/gamerytzombie306-alt/DEVCORE.git DEVCORE
 cd your-project
 mkdir -p .opencode
 cp -R ../DEVCORE/.opencode/skills .opencode/skills
@@ -192,4 +194,4 @@ see [LICENSES.md](LICENSES.md) and `licenses/`.
 | Imported skills (12) | IMPLEMENTED, provenance verified |
 | Documentation and indexes | IMPLEMENTED |
 | Validation tooling and self-tests | VALIDATED (see `audits/`) |
-| GitHub publication | See [PUBLISH.md](PUBLISH.md) — requires an authenticated account |
+| GitHub publication | **PUBLISHED** — <https://github.com/gamerytzombie306-alt/DEVCORE> (public, verified 2026-12-10) |
