@@ -69,7 +69,7 @@ The agent selects only the necessary skills per mode; lazy-loaded references kee
 - LICENSE_AUDIT.md
 - COMPATIBILITY_MATRIX.md
 - TEST_REPORT.md
-- REJECTED_CANDIDATES.md
+- sources/rejected-candidates.md
 - INSTALLATION_GUIDE.md
 - CHANGELOG.md
 - DEVCORE_V2_COMPLETE.zip
