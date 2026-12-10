@@ -1,0 +1,29 @@
+# SIGMA CORE example configuration. Copy to sigma.toml and edit.
+# Never put API keys here: api_key_env names an environment variable.
+
+[core]
+workspace = "."
+home = "~/.sigma"
+daily_token_budget = 200000
+require_approval = ["high", "critical"]
+max_workers = 2
+
+[routing]
+default_model = "qwen2.5:0.5b"
+
+# Local OpenAI-compatible endpoint (Ollama is already running in this setup).
+[providers.ollama]
+kind = "openai_compatible"
+base_url = "http://127.0.0.1:11434/v1"
+timeout_s = 60
+max_retries = 2
+
+# Hosted example: uncomment and export the key in your shell, not in this file.
+# [providers.openai]
+# kind = "openai_compatible"
+# base_url = "https://api.openai.com/v1"
+# api_key_env = "OPENAI_API_KEY"
+
+# Deterministic provider used by tests and dry runs. It is never a real model.
+[providers.mock]
+kind = "mock"

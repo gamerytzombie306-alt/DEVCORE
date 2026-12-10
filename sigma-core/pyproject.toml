@@ -1,0 +1,25 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "sigma-core"
+version = "0.1.0"
+description = "SIGMA CORE - model-independent autonomous AI orchestration system"
+readme = "README.md"
+requires-python = ">=3.11"
+license = { text = "MIT" }
+authors = [{ name = "SIGMA CORE contributors" }]
+dependencies = []
+
+[project.optional-dependencies]
+dev = []
+
+[project.scripts]
+sigma = "sigma.cli:entry"
+
+[tool.setuptools.packages.find]
+include = ["sigma*"]
+
+[tool.setuptools.package-data]
+sigma = ["py.typed"]

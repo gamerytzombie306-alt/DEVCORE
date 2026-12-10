@@ -1,0 +1,22 @@
+# runtime state (never commit databases or local reports)
+.sigma/
+artifacts/
+dist/
+*.sqlite3
+*.sqlite3-wal
+*.sqlite3-shm
+*.zip
+*.zip.sha256
+
+# python
+__pycache__/
+*.py[cod]
+*.egg-info/
+.venv/
+venv/
+
+# local config that may contain machine-specific paths
+sigma.toml
+
+# agent CLI runtime state (never commit)
+.sigma.pre-verify/

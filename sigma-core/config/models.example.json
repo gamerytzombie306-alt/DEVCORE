@@ -1,0 +1,45 @@
+{
+  "note": "Records for models actually present on this machine (discovered by the environment audit on 2026-12-10 via Ollama). Quality scores are deliberately null: they have not been measured here. Add hosted models only with a source_url and verified status.",
+  "models": [
+    {
+      "id": "qwen2.5:0.5b",
+      "name": "Qwen2.5 0.5B Instruct",
+      "provider": "ollama",
+      "version": "0.5b",
+      "context_window": 32768,
+      "max_output": 4096,
+      "supports_tools": true,
+      "supports_vision": false,
+      "reasoning": null,
+      "coding": null,
+      "latency_class": "fast",
+      "cost_input": 0.0,
+      "cost_output": 0.0,
+      "license": "Apache-2.0",
+      "local": true,
+      "status": "available",
+      "source_url": "https://ollama.com/library/qwen2.5",
+      "notes": "Local via Ollama; capabilities from Ollama model metadata. Small model: suitable for plumbing tests, not for hard reasoning."
+    },
+    {
+      "id": "smollm:135m",
+      "name": "SmolLM 135M",
+      "provider": "ollama",
+      "version": "135m",
+      "context_window": 2048,
+      "max_output": 1024,
+      "supports_tools": false,
+      "supports_vision": false,
+      "reasoning": null,
+      "coding": null,
+      "latency_class": "fast",
+      "cost_input": 0.0,
+      "cost_output": 0.0,
+      "license": "Apache-2.0",
+      "local": true,
+      "status": "available",
+      "source_url": "https://ollama.com/library/smollm",
+      "notes": "Local via Ollama; tiny completion model. Useful for latency tests only."
+    }
+  ]
+}
