@@ -1,0 +1,61 @@
+repository,url,category,license,last_commit,stars,http,format,decision,imported,risk,checked
+gamedev-skills/awesome-gamedev-agent-skills,https://github.com/gamedev-skills/awesome-gamedev-agent-skills,game-development,Apache-2.0,2026-12-07,14k,200,Agent Skills (SKILL.md + references),IMPORTED,roblox-networking game-feel,Apache-2.0; includes executable references only as docs; no install scripts in imported skills.,2026-12-10
+Donchitos/Claude-Code-Game-Studios,https://github.com/Donchitos/Claude-Code-Game-Studios,game-development,MIT,2026-11-09,43k,200,Claude commands/agents (not SKILL.md),CATALOGUED,,"Command-based, not portable as skills without conversion.",2026-12-10
+mulosbron/game-dev-skills,https://github.com/mulosbron/game-dev-skills,game-development,none,2026-12-07,2,200,Agent Skills,CATALOGUED,,No licence file; do not redistribute.,2026-12-10
+rojo-rbx/rojo,https://github.com/rojo-rbx/rojo,game-development,AGPL-3.0,2026-12-09,2k,200,CLI tool,CATALOGUED,,AGPL: do not bundle into a networked service without compliance review.,2026-12-10
+JohnnyMorganz/StyLua,https://github.com/JohnnyMorganz/StyLua,game-development,AGPL-3.0,2026-10-11,2.4k,200,CLI tool,CATALOGUED,,AGPL tool; invoke as an external binary.,2026-12-10
+Kampfkarren/selene,https://github.com/Kampfkarren/selene,game-development,AGPL-3.0,2026-11-30,859,200,CLI tool,CATALOGUED,,AGPL tool; invoke as an external binary.,2026-12-10
+anthropics/skills,https://github.com/anthropics/skills,ai-skills,none (no licence file),2026-12-04,207k,200,Agent Skills + spec,CATALOGUED,,No licence file: all rights reserved; do not redistribute. Links only.,2026-12-10
+openai/skills,https://github.com/openai/skills,ai-skills,Apache-2.0 (per skill),2026-06-24,29k,200,Agent Skills,CATALOGUED,,Per-skill LICENSE.txt; repo root has none. Importable one skill at a time with attribution.,2026-12-10
+obra/superpowers,https://github.com/obra/superpowers,ai-skills,MIT,2026-11-03,336k,200,Agent Skills (SKILL.md + references),IMPORTED,systematic-debugging verification-before-completion,MIT; includes shell helpers for debugging; not executed by DEVCORE.,2026-12-10
+addyosmani/agent-skills,https://github.com/addyosmani/agent-skills,ai-skills,MIT,2026-12-03,124k,200,Agent Skills (SKILL.md + references),IMPORTED,security-and-hardening performance-optimization,"MIT; reference-heavy, no executables.",2026-12-10
+affaan-m/ECC,https://github.com/affaan-m/ECC,ai-skills,MIT,2026-11-20,320k,200,Agent Skills,CATALOGUED,,984 skills; high duplication risk. Catalogued for reference.,2026-12-10
+ComposioHQ/awesome-claude-skills,https://github.com/ComposioHQ/awesome-claude-skills,ai-skills,Apache-2.0 (stated in README),2026-07-24,81k,200,Agent Skills (mixed),CATALOGUED,,No LICENSE file; 864 skills largely mirrors of third-party content with varying terms.,2026-12-10
+vercel-labs/agent-skills,https://github.com/vercel-labs/agent-skills,ai-skills,MIT (stated in README),2026-11-20,36k,200,Agent Skills,CATALOGUED,,No LICENSE file; MIT claimed only in README. Treat redistribution as ambiguous.,2026-12-10
+sickn33/agentic-awesome-skills,https://github.com/sickn33/agentic-awesome-skills,ai-skills,MIT,2026-12-10,51k,200,Agent Skills,CATALOGUED,,Shallow clone failed (size/time); metadata verified via repository page.,2026-12-10
+github/awesome-copilot,https://github.com/github/awesome-copilot,ai-skills,MIT,2026-12-10,42k,200,Instructions/prompts/agents,CATALOGUED,,Format differs from Agent Skills; conversion needed.,2026-12-10
+wshobson/agents,https://github.com/wshobson/agents,ai-skills,MIT,2026-12-08,43k,200,Claude agents,CATALOGUED,,"Agent definitions, not skills.",2026-12-10
+alirezarezvani/claude-skills,https://github.com/alirezarezvani/claude-skills,ai-skills,MIT,2026-12-03,31k,200,Agent Skills,CATALOGUED,,480 skills; overlaps many categories.,2026-12-10
+blender/blender,https://github.com/blender/blender,3d-creative,GPL-2.0,2026-12-10,23k,200,Application,CATALOGUED,,"GPL application; tool dependency only, not bundled.",2026-12-10
+Rwijngaarden/blender_skills,https://github.com/Rwijngaarden/blender_skills,3d-creative,MIT,2026-11-13,0,200,Agent Skills (SKILL.md + references),IMPORTED,blender-core blender-game-optimization blender-export-pipelines,MIT; imported skills ship small bpy helper scripts (not executed by DEVCORE).,2026-12-10
+mrdoob/three.js,https://github.com/mrdoob/three.js,3d-creative,MIT,2026-12-10,121k,200,various,CATALOGUED,,,2026-12-10
+gumyr/build123d,https://github.com/gumyr/build123d,3d-creative,Apache-2.0,2026-12-10,4k,200,various,CATALOGUED,,,2026-12-10
+cnr-isti-vclab/PyMeshLab,https://github.com/cnr-isti-vclab/PyMeshLab,3d-creative,GPL-3.0,2026-02-03,1k,200,Python/C++ library,CATALOGUED,,GPL: linking into proprietary code is a licence problem.,2026-12-10
+zeux/meshoptimizer,https://github.com/zeux/meshoptimizer,3d-creative,MIT,2026-12-08,9.4k,200,various,CATALOGUED,,,2026-12-10
+donmccurdy/glTF-Transform,https://github.com/donmccurdy/glTF-Transform,3d-creative,MIT,2026-12-10,2.1k,200,various,CATALOGUED,,,2026-12-10
+stabilityai/TripoSR,https://github.com/stabilityai/TripoSR,3d-creative,moved,,,,n/a,REJECTED,,404 at original path; project moved to VAST-AI-Research/TripoSR (MIT).,2026-12-10
+VAST-AI-Research/TripoSR,https://github.com/VAST-AI-Research/TripoSR,3d-creative,MIT,,,200,Python model repo,CATALOGUED,,Moved from stabilityai/TripoSR. Verified at new URL.,2026-12-10
+Stability-AI/stable-fast-3d,https://github.com/Stability-AI/stable-fast-3d,3d-creative,Stability AI Community License,2025-01-22,2k,200,Python model repo,CATALOGUED,,Non-OSI community licence with use restrictions; no redistribution.,2026-12-10
+Tencent-Hunyuan/Hunyuan3D-2,https://github.com/Tencent-Hunyuan/Hunyuan3D-2,3d-creative,Tencent Hunyuan 3D 2.0 Community Licence,2025-10-28,16k,200,Python model repo,CATALOGUED,,Territorial restrictions (not EU/UK) and commercial limits.,2026-12-10
+microsoft/TRELLIS,https://github.com/microsoft/TRELLIS,3d-creative,MIT,2026-10-27,15k,200,various,CATALOGUED,,,2026-12-10
+nextlevelbuilder/ui-ux-pro-max-skill,https://github.com/nextlevelbuilder/ui-ux-pro-max-skill,ui-ux,MIT,2026-12-10,162k,200,Agent Skills + CLI,CATALOGUED,,Large; overlaps DEVCORE UI skills. Candidate for future import.,2026-12-10
+google-labs-code/stitch-skills,https://github.com/google-labs-code/stitch-skills,ui-ux,Apache-2.0,2026-12-05,18k,200,Agent Skills,CATALOGUED,,Requires Google Stitch service/credentials for most skills.,2026-12-10
+pbakaus/impeccable,https://github.com/pbakaus/impeccable,ui-ux,Apache-2.0,2026-12-10,125k,200,Agent Skills (multi-agent),CATALOGUED,,119 MB repo with duplicated skill trees across agent directories.,2026-12-10
+emilkowalski/skills,https://github.com/emilkowalski/skills,ui-ux,MIT,2026-12-09,64k,200,Agent Skills,CATALOGUED,,SKILL.md files contain a brand-specific canned first response; not imported to avoid injecting marketing copy.,2026-12-10
+ibelick/ui-skills,https://github.com/ibelick/ui-skills,ui-ux,MIT,2026-12-07,12k,200,"Docs site, not SKILL.md",CATALOGUED,,No SKILL.md format; would need conversion.,2026-12-10
+nutlope/hallmark,https://github.com/nutlope/hallmark,ui-ux,MIT,2026-11-11,69k,200,Agent Skills,CATALOGUED,,Single design skill; overlaps UI skills.,2026-12-10
+coreyhaines31/marketingskills,https://github.com/coreyhaines31/marketingskills,business,MIT,2026-12-09,66k,200,Agent Skills (SKILL.md + references),IMPORTED,pricing,MIT; includes evals.json and references; no executables.,2026-12-10
+AgriciDaniel/claude-seo,https://github.com/AgriciDaniel/claude-seo,business,MIT,2026-12-01,35k,200,Agent Skills (SKILL.md + references),IMPORTED,seo-audit,MIT; per-skill LICENSE.txt present; no executables.,2026-12-10
+mvanhorn/last30days-skill,https://github.com/mvanhorn/last30days-skill,business,MIT,2026-12-10,83k,200,Agent Skills,CATALOGUED,,Requires network/API access at runtime.,2026-12-10
+phuryn/pm-skills,https://github.com/phuryn/pm-skills,business,MIT,2026-11-08,29k,200,Agent Skills (SKILL.md + references),IMPORTED,create-prd,"MIT; single SKILL.md, no dependencies.",2026-12-10
+career-ops-hq/career-ops,https://github.com/career-ops-hq/career-ops,business,MIT,2026-12-08,88k,200,Agent Skills,CATALOGUED,,Shallow clone failed (timeout); metadata verified via repository page.,2026-12-10
+n8n-io/n8n,https://github.com/n8n-io/n8n,automation,Sustainable Use License (fair-code),2026-12-10,214k,200,Node automation platform,CATALOGUED,,Not OSI-approved; resale restricted.,2026-12-10
+langchain-ai/langgraph,https://github.com/langchain-ai/langgraph,automation,MIT,2026-12-10,46k,200,various,CATALOGUED,,,2026-12-10
+crewAIInc/crewAI,https://github.com/crewAIInc/crewAI,automation,MIT,2026-12-10,62k,200,various,CATALOGUED,,,2026-12-10
+microsoft/autogen,https://github.com/microsoft/autogen,automation,CC-BY-4.0,2026-11-12,62k,200,Python framework,CATALOGUED,,Documentation-style licence; verify before redistribution.,2026-12-10
+modelcontextprotocol/servers,https://github.com/modelcontextprotocol/servers,automation,Apache-2.0,2026-12-05,93k,200,various,CATALOGUED,,,2026-12-10
+All-Hands-AI/OpenHands,https://github.com/All-Hands-AI/OpenHands,automation,MIT,2026-12-10,95k,200,various,CATALOGUED,,,2026-12-10
+langgenius/dify,https://github.com/langgenius/dify,automation,Apache-2.0,2026-12-10,163k,200,various,CATALOGUED,,,2026-12-10
+activepieces/activepieces,https://github.com/activepieces/activepieces,automation,MIT,2026-12-10,26k,200,various,CATALOGUED,,,2026-12-10
+hyperframes/hyperframes,https://github.com/hyperframes/hyperframes,creative-tools,none,2026-07-03,15,200,unknown,REJECTED,,"No licence, low activity, could not verify project identity. Rejected.",2026-12-10
+remotion-dev/remotion,https://github.com/remotion-dev/remotion,creative-tools,Remotion custom licence,2026-12-09,79k,200,React video framework,CATALOGUED,,Company licence required above a revenue/employee threshold.,2026-12-10
+FFmpeg/FFmpeg,https://github.com/FFmpeg/FFmpeg,creative-tools,LGPL-2.1+ (GPL parts optional),2026-12-10,69k,200,CLI/media library,CATALOGUED,,--enable-gpl changes the whole build to GPL.,2026-12-10
+comfyanonymous/ComfyUI,https://github.com/comfyanonymous/ComfyUI,creative-tools,GPL-3.0,2026-12-10,151k,200,Application,CATALOGUED,,"GPL application; run as a service, do not bundle.",2026-12-10
+processing/p5.js,https://github.com/processing/p5.js,creative-tools,LGPL-2.1,2026-12-09,25k,200,JS creative coding library,CATALOGUED,,"LGPL file is license.txt (lowercase), not LICENSE.",2026-12-10
+semgrep/semgrep,https://github.com/semgrep/semgrep,security-testing,GPL-2.0,2026-12-09,18k,200,CLI scanner,CATALOGUED,,Community edition is GPL; rules may carry separate terms.,2026-12-10
+microsoft/playwright,https://github.com/microsoft/playwright,security-testing,Apache-2.0,2026-12-10,102k,200,various,CATALOGUED,,,2026-12-10
+vitest-dev/vitest,https://github.com/vitest-dev/vitest,security-testing,MIT,2026-12-10,18k,200,various,CATALOGUED,,,2026-12-10
+pytest-dev/pytest,https://github.com/pytest-dev/pytest,security-testing,MIT,2026-12-09,15k,200,various,CATALOGUED,,,2026-12-10
+gitleaks/gitleaks,https://github.com/gitleaks/gitleaks,security-testing,MIT,2026-10-23,32k,200,various,CATALOGUED,,,2026-12-10
+aquasecurity/trivy,https://github.com/aquasecurity/trivy,security-testing,Apache-2.0,2026-12-09,40k,200,various,CATALOGUED,,,2026-12-10
+juice-shop/juice-shop,https://github.com/juice-shop/juice-shop,security-testing,MIT,2026-12-08,15k,200,various,CATALOGUED,,,2026-12-10
