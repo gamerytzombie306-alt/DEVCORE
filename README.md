@@ -11,7 +11,7 @@ modes and verification requirements.
 
 **Repository:** <https://github.com/gamerytzombie306-alt/DEVCORE>
 
-**Contents:** 41 skills — 28 original, 13 imported with full provenance —
+**Contents:** 42 skills — 29 original, 13 imported with full provenance —
 plus 34 shared reference documents, validation tooling and a catalogue of 60
 verified upstream sources. A separate `model-lab/` module adds Heretic/model
 behaviour tooling.

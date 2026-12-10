@@ -61,6 +61,20 @@ Installed at `.opencode/skills/unlock/` (54 upstream files + `UPSTREAM.md`).
 | model-lab intact | AUTOMATED TESTED | `test_devcore.py` model-lab structure checks pass; `model-lab/` files unchanged. |
 | Existing 40 skills intact | AUTOMATED TESTED | 41 skills validate with 0 errors; full `check_all.sh` passes (154 tests). |
 
+## unlock-plus skill (built 2026-12-10)
+
+Original extension of the `unlock` workflow (AGPL-3.0-or-later). Source files:
+`.opencode/skills/unlock-plus/`.
+
+| Check | Result | Evidence |
+| --- | --- | --- |
+| Upstream test suite | AUTOMATED TESTED | `python3 -m unittest discover -s tests -v` inside the skill: **21 tests, OK**. |
+| Discovery | AUTOMATED TESTED | Finds HF snapshots (flat and nested), ignores non-model dirs, empty roots return `[]`, missing roots are skipped with a message. |
+| Pre-flight | AUTOMATED TESTED | READY on a valid snapshot; BLOCKED on missing weights, insufficient disk and nested output; CAUTION on unknown family and missing tokenizer; exit codes 0/1/2. |
+| Records | AUTOMATED TESTED | init fingerprints both shards, refuses to overwrite, computes 35.0%/10.0% refusal rates, `verify` INTACT then CHANGED after a one-byte edit and after an added shard, render contains the measured-only claim. |
+| Live CLI demo | MANUALLY VERIFIED | On a fake 2-shard snapshot: discovery table, `BLOCKED` disk verdict (0.99 GiB free vs 7.79 GiB needed), record with aggregate SHA-256, INTACT verify, rendered Markdown. |
+| Heretic edit | BLOCKED | Same environment limits as `unlock` (no `uv`, no GPU, 1.0 GB free). Not attempted. |
+
 ## Blocked tests (cannot run in this environment)
 
 | Test | Reason |

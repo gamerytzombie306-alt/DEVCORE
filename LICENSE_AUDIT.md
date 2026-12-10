@@ -15,6 +15,10 @@ Each imported skill retains its upstream licence. Full licence text is stored in
 | --- | --- | --- | --- | --- |
 | unlock | https://github.com/promptadvisers/unlock | AGPL-3.0-or-later | `licenses/promptadvisers__unlock-LICENSE` (also `LICENSE` inside the skill) | `80da901353651f37031cada60ecd5a6acf31237a` |
 
+`unlock-plus` is an original DEVCORE skill derived from the `unlock` workflow; it is
+also released under AGPL-3.0-or-later (full text in `.opencode/skills/unlock-plus/LICENSE`)
+with attribution in its `DERIVATION.md`.
+
 ## Linked (not imported) sources
 
 Catalogued in `sources/source-status.csv` with licence classification from fetched

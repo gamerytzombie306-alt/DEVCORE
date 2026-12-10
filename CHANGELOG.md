@@ -7,6 +7,10 @@ frontmatter (`metadata.devcore.version`).
 ## [Unreleased] — 2026-12-10
 
 ### Added
+- `unlock-plus` skill: extends the upstream `unlock` workflow with local model
+  discovery, a disk/architecture pre-flight check and reproducible before/after
+  experiment records (fingerprints, computed refusal rates, `verify`). AGPL-3.0-or-later;
+  the original `unlock` stays byte-identical.
 - Imported the real `unlock` skill from its official public repository
   [promptadvisers/unlock](https://github.com/promptadvisers/unlock) at commit
   `80da901353651f37031cada60ecd5a6acf31237a` (AGPL-3.0-or-later, Prompt Advisers /
