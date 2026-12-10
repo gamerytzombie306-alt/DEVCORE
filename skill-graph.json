@@ -1,0 +1,987 @@
+{
+  "edges": [
+    {
+      "from": "ai-app-security-tester",
+      "to": "authorized-engagement-operator",
+      "type": "requires"
+    },
+    {
+      "from": "browser-automation-engineer",
+      "to": "authorized-engagement-operator",
+      "type": "requires"
+    },
+    {
+      "from": "roblox-machinima-director",
+      "to": "roblox-master-engineer",
+      "type": "requires"
+    },
+    {
+      "from": "wireless-security-lab",
+      "to": "authorized-engagement-operator",
+      "type": "requires"
+    }
+  ],
+  "modes": [
+    "SOFTWARE_ENGINEERING",
+    "GAME_DEVELOPMENT",
+    "CYBERSECURITY_DEFENSIVE",
+    "AUTHORIZED_PENTEST",
+    "CTF_LAB",
+    "DIGITAL_FORENSICS",
+    "AI_ENGINEERING",
+    "BLENDER_3D",
+    "ANIMATION_STUDIO",
+    "VIDEO_PRODUCTION",
+    "ROBLOX_CINEMATICS",
+    "BUSINESS_AND_GROWTH",
+    "RESEARCH_AND_ANALYSIS"
+  ],
+  "skills": {
+    "3d-character-art-director": {
+      "imported": false,
+      "modes": [],
+      "requires": []
+    },
+    "agent-memory-systems": {
+      "imported": false,
+      "modes": [
+        "AI_ENGINEERING"
+      ],
+      "requires": []
+    },
+    "agent-supply-chain-audit": {
+      "imported": true,
+      "modes": [],
+      "requires": []
+    },
+    "agent-workflow-designer": {
+      "imported": false,
+      "modes": [],
+      "requires": []
+    },
+    "ai-agent-engineer": {
+      "imported": false,
+      "modes": [],
+      "requires": []
+    },
+    "ai-app-security-tester": {
+      "imported": false,
+      "modes": [
+        "AI_ENGINEERING",
+        "CYBERSECURITY_DEFENSIVE",
+        "AUTHORIZED_PENTEST"
+      ],
+      "requires": [
+        "authorized-engagement-operator"
+      ]
+    },
+    "ai-evaluation-engineer": {
+      "imported": false,
+      "modes": [
+        "AI_ENGINEERING"
+      ],
+      "requires": []
+    },
+    "ai-risk-management": {
+      "imported": true,
+      "modes": [],
+      "requires": []
+    },
+    "animation-pipeline-engineer": {
+      "imported": false,
+      "modes": [],
+      "requires": []
+    },
+    "anime-style-animation-director": {
+      "imported": false,
+      "modes": [
+        "ANIMATION_STUDIO",
+        "VIDEO_PRODUCTION"
+      ],
+      "requires": []
+    },
+    "api-audit": {
+      "imported": true,
+      "modes": [],
+      "requires": []
+    },
+    "api-integration-engineer": {
+      "imported": false,
+      "modes": [],
+      "requires": []
+    },
+    "audio-design-engineer": {
+      "imported": false,
+      "modes": [
+        "VIDEO_PRODUCTION",
+        "GAME_DEVELOPMENT"
+      ],
+      "requires": []
+    },
+    "authorized-engagement-operator": {
+      "imported": false,
+      "modes": [
+        "AUTHORIZED_PENTEST",
+        "CYBERSECURITY_DEFENSIVE",
+        "CTF_LAB"
+      ],
+      "requires": []
+    },
+    "automation-engineer": {
+      "imported": false,
+      "modes": [],
+      "requires": []
+    },
+    "bb-methodology": {
+      "imported": true,
+      "modes": [],
+      "requires": []
+    },
+    "beat-sync-editing": {
+      "imported": true,
+      "modes": [],
+      "requires": []
+    },
+    "blender-addon-development": {
+      "imported": true,
+      "modes": [],
+      "requires": []
+    },
+    "blender-animation": {
+      "imported": true,
+      "modes": [],
+      "requires": []
+    },
+    "blender-asset-engineer": {
+      "imported": false,
+      "modes": [],
+      "requires": []
+    },
+    "blender-asset-qa": {
+      "imported": true,
+      "modes": [],
+      "requires": []
+    },
+    "blender-character-rigging": {
+      "imported": true,
+      "modes": [],
+      "requires": []
+    },
+    "blender-clothing": {
+      "imported": true,
+      "modes": [],
+      "requires": []
+    },
+    "blender-core": {
+      "imported": true,
+      "modes": [],
+      "requires": []
+    },
+    "blender-environment-kits": {
+      "imported": true,
+      "modes": [],
+      "requires": []
+    },
+    "blender-export-pipelines": {
+      "imported": true,
+      "modes": [],
+      "requires": []
+    },
+    "blender-facial-shapekeys": {
+      "imported": true,
+      "modes": [],
+      "requires": []
+    },
+    "blender-game-optimization": {
+      "imported": true,
+      "modes": [],
+      "requires": []
+    },
+    "blender-geometry-nodes": {
+      "imported": true,
+      "modes": [],
+      "requires": []
+    },
+    "blender-hair-grooming": {
+      "imported": true,
+      "modes": [],
+      "requires": []
+    },
+    "blender-hardsurface-modeling": {
+      "imported": true,
+      "modes": [],
+      "requires": []
+    },
+    "blender-lighting-lookdev": {
+      "imported": true,
+      "modes": [],
+      "requires": []
+    },
+    "blender-pbr-materials": {
+      "imported": true,
+      "modes": [],
+      "requires": []
+    },
+    "blender-pipeline-automation": {
+      "imported": true,
+      "modes": [],
+      "requires": []
+    },
+    "blender-rendering": {
+      "imported": true,
+      "modes": [],
+      "requires": []
+    },
+    "blender-retopology-uv": {
+      "imported": true,
+      "modes": [],
+      "requires": []
+    },
+    "blender-scene-setup": {
+      "imported": true,
+      "modes": [],
+      "requires": []
+    },
+    "blender-sculpting": {
+      "imported": true,
+      "modes": [],
+      "requires": []
+    },
+    "blender-simulation": {
+      "imported": true,
+      "modes": [],
+      "requires": []
+    },
+    "blender-stylized-npr": {
+      "imported": true,
+      "modes": [],
+      "requires": []
+    },
+    "blender-texture-baking": {
+      "imported": true,
+      "modes": [],
+      "requires": []
+    },
+    "blender-texturing": {
+      "imported": true,
+      "modes": [],
+      "requires": []
+    },
+    "blender-time-of-day": {
+      "imported": true,
+      "modes": [],
+      "requires": []
+    },
+    "blender-video-editing": {
+      "imported": true,
+      "modes": [],
+      "requires": []
+    },
+    "blender-weather-fx": {
+      "imported": true,
+      "modes": [],
+      "requires": []
+    },
+    "blender-workflow-recipes": {
+      "imported": true,
+      "modes": [],
+      "requires": []
+    },
+    "breach-patterns": {
+      "imported": true,
+      "modes": [],
+      "requires": []
+    },
+    "browser-automation-engineer": {
+      "imported": false,
+      "modes": [
+        "AI_ENGINEERING",
+        "SOFTWARE_ENGINEERING"
+      ],
+      "requires": [
+        "authorized-engagement-operator"
+      ]
+    },
+    "business-logic-testing": {
+      "imported": true,
+      "modes": [],
+      "requires": []
+    },
+    "business-revenue-strategist": {
+      "imported": false,
+      "modes": [],
+      "requires": []
+    },
+    "character-consistency-director": {
+      "imported": false,
+      "modes": [
+        "ANIMATION_STUDIO",
+        "VIDEO_PRODUCTION"
+      ],
+      "requires": []
+    },
+    "cicd-security": {
+      "imported": true,
+      "modes": [],
+      "requires": []
+    },
+    "cinematic-camera-director": {
+      "imported": false,
+      "modes": [
+        "ANIMATION_STUDIO",
+        "VIDEO_PRODUCTION",
+        "ROBLOX_CINEMATICS"
+      ],
+      "requires": []
+    },
+    "cinematic-previs": {
+      "imported": true,
+      "modes": [],
+      "requires": []
+    },
+    "cinematic-trailer-editor": {
+      "imported": false,
+      "modes": [
+        "VIDEO_PRODUCTION",
+        "ROBLOX_CINEMATICS"
+      ],
+      "requires": []
+    },
+    "cloud-audit": {
+      "imported": true,
+      "modes": [],
+      "requires": []
+    },
+    "competition-opportunity-researcher": {
+      "imported": false,
+      "modes": [],
+      "requires": []
+    },
+    "competition-strategist": {
+      "imported": false,
+      "modes": [],
+      "requires": []
+    },
+    "computer-use-workflows": {
+      "imported": false,
+      "modes": [
+        "AI_ENGINEERING"
+      ],
+      "requires": []
+    },
+    "consented-likeness-workflow": {
+      "imported": false,
+      "modes": [
+        "VIDEO_PRODUCTION",
+        "ANIMATION_STUDIO"
+      ],
+      "requires": []
+    },
+    "container-audit": {
+      "imported": true,
+      "modes": [],
+      "requires": []
+    },
+    "control-audit": {
+      "imported": true,
+      "modes": [],
+      "requires": []
+    },
+    "create-prd": {
+      "imported": true,
+      "modes": [],
+      "requires": []
+    },
+    "crypto-audit": {
+      "imported": true,
+      "modes": [],
+      "requires": []
+    },
+    "csf-mapping": {
+      "imported": true,
+      "modes": [],
+      "requires": []
+    },
+    "ctf-coach": {
+      "imported": false,
+      "modes": [
+        "CTF_LAB"
+      ],
+      "requires": []
+    },
+    "dependency-audit": {
+      "imported": true,
+      "modes": [],
+      "requires": []
+    },
+    "dependency-auditor": {
+      "imported": false,
+      "modes": [],
+      "requires": []
+    },
+    "diagram-animation": {
+      "imported": true,
+      "modes": [],
+      "requires": []
+    },
+    "digital-forensics-investigator": {
+      "imported": false,
+      "modes": [
+        "DIGITAL_FORENSICS",
+        "CYBERSECURITY_DEFENSIVE"
+      ],
+      "requires": []
+    },
+    "disk-forensics": {
+      "imported": true,
+      "modes": [],
+      "requires": []
+    },
+    "evidence-hygiene": {
+      "imported": true,
+      "modes": [],
+      "requires": []
+    },
+    "exploitation": {
+      "imported": true,
+      "modes": [],
+      "requires": []
+    },
+    "facial-animation-director": {
+      "imported": false,
+      "modes": [
+        "ANIMATION_STUDIO",
+        "BLENDER_3D"
+      ],
+      "requires": []
+    },
+    "ffmpeg-automation-engineer": {
+      "imported": false,
+      "modes": [
+        "VIDEO_PRODUCTION"
+      ],
+      "requires": []
+    },
+    "finding-triage": {
+      "imported": true,
+      "modes": [],
+      "requires": []
+    },
+    "fuzzing-harness": {
+      "imported": true,
+      "modes": [],
+      "requires": []
+    },
+    "game-economy-balancer": {
+      "imported": false,
+      "modes": [],
+      "requires": []
+    },
+    "game-feel": {
+      "imported": true,
+      "modes": [],
+      "requires": []
+    },
+    "game-retention-engineer": {
+      "imported": false,
+      "modes": [],
+      "requires": []
+    },
+    "game-thumbnail-director": {
+      "imported": false,
+      "modes": [],
+      "requires": []
+    },
+    "game-ui-ux-director": {
+      "imported": false,
+      "modes": [],
+      "requires": []
+    },
+    "hipaa-audit": {
+      "imported": true,
+      "modes": [],
+      "requires": []
+    },
+    "hunt-graphql": {
+      "imported": true,
+      "modes": [],
+      "requires": []
+    },
+    "hunt-llm-ai": {
+      "imported": true,
+      "modes": [],
+      "requires": []
+    },
+    "iam-audit": {
+      "imported": true,
+      "modes": [],
+      "requires": []
+    },
+    "incident-response-commander": {
+      "imported": false,
+      "modes": [
+        "CYBERSECURITY_DEFENSIVE",
+        "DIGITAL_FORENSICS"
+      ],
+      "requires": []
+    },
+    "incident-triage": {
+      "imported": true,
+      "modes": [],
+      "requires": []
+    },
+    "local-model-integrator": {
+      "imported": false,
+      "modes": [
+        "AI_ENGINEERING"
+      ],
+      "requires": []
+    },
+    "log-watch": {
+      "imported": true,
+      "modes": [],
+      "requires": []
+    },
+    "malware-analysis-sandbox": {
+      "imported": false,
+      "modes": [
+        "DIGITAL_FORENSICS",
+        "CYBERSECURITY_DEFENSIVE",
+        "CTF_LAB"
+      ],
+      "requires": []
+    },
+    "malware-triage": {
+      "imported": true,
+      "modes": [],
+      "requires": []
+    },
+    "manim-animation": {
+      "imported": true,
+      "modes": [],
+      "requires": []
+    },
+    "marketing-and-growth-strategist": {
+      "imported": false,
+      "modes": [],
+      "requires": []
+    },
+    "mcp-server-developer": {
+      "imported": false,
+      "modes": [
+        "AI_ENGINEERING"
+      ],
+      "requires": []
+    },
+    "mobile-audit": {
+      "imported": true,
+      "modes": [],
+      "requires": []
+    },
+    "mobile-performance-engineer": {
+      "imported": false,
+      "modes": [],
+      "requires": []
+    },
+    "motion-art-direction": {
+      "imported": true,
+      "modes": [],
+      "requires": []
+    },
+    "motion-capture-pipeline": {
+      "imported": false,
+      "modes": [
+        "ANIMATION_STUDIO",
+        "BLENDER_3D"
+      ],
+      "requires": []
+    },
+    "motion-design": {
+      "imported": true,
+      "modes": [],
+      "requires": []
+    },
+    "motion-effects": {
+      "imported": true,
+      "modes": [],
+      "requires": []
+    },
+    "motion-graphics-designer": {
+      "imported": false,
+      "modes": [
+        "VIDEO_PRODUCTION",
+        "ANIMATION_STUDIO"
+      ],
+      "requires": []
+    },
+    "motion-studio": {
+      "imported": true,
+      "modes": [],
+      "requires": []
+    },
+    "multiplayer-security-auditor": {
+      "imported": false,
+      "modes": [],
+      "requires": []
+    },
+    "native-code-review": {
+      "imported": true,
+      "modes": [],
+      "requires": []
+    },
+    "osint": {
+      "imported": true,
+      "modes": [],
+      "requires": []
+    },
+    "osint-investigator": {
+      "imported": false,
+      "modes": [
+        "CYBERSECURITY_DEFENSIVE",
+        "DIGITAL_FORENSICS",
+        "RESEARCH_AND_ANALYSIS"
+      ],
+      "requires": []
+    },
+    "osint-recon": {
+      "imported": true,
+      "modes": [],
+      "requires": []
+    },
+    "owasp-audit": {
+      "imported": true,
+      "modes": [],
+      "requires": []
+    },
+    "patch-sweep": {
+      "imported": true,
+      "modes": [],
+      "requires": []
+    },
+    "pci-audit": {
+      "imported": true,
+      "modes": [],
+      "requires": []
+    },
+    "performance-optimization": {
+      "imported": true,
+      "modes": [],
+      "requires": []
+    },
+    "personal-opsec": {
+      "imported": true,
+      "modes": [],
+      "requires": []
+    },
+    "post-exploitation": {
+      "imported": true,
+      "modes": [],
+      "requires": []
+    },
+    "pricing": {
+      "imported": true,
+      "modes": [],
+      "requires": []
+    },
+    "privacy-engineering": {
+      "imported": true,
+      "modes": [],
+      "requires": []
+    },
+    "privilege-escalation": {
+      "imported": true,
+      "modes": [],
+      "requires": []
+    },
+    "procedural-generation-engineer": {
+      "imported": false,
+      "modes": [
+        "GAME_DEVELOPMENT",
+        "BLENDER_3D"
+      ],
+      "requires": []
+    },
+    "product-launch-engineer": {
+      "imported": false,
+      "modes": [],
+      "requires": []
+    },
+    "prompt-injection": {
+      "imported": true,
+      "modes": [],
+      "requires": []
+    },
+    "quality-control-director": {
+      "imported": false,
+      "modes": [],
+      "requires": []
+    },
+    "rag-systems-engineer": {
+      "imported": false,
+      "modes": [
+        "AI_ENGINEERING"
+      ],
+      "requires": []
+    },
+    "recon": {
+      "imported": true,
+      "modes": [],
+      "requires": []
+    },
+    "red-team-engagement": {
+      "imported": true,
+      "modes": [],
+      "requires": []
+    },
+    "release-verifier": {
+      "imported": false,
+      "modes": [],
+      "requires": []
+    },
+    "remotion-motion-graphics": {
+      "imported": true,
+      "modes": [],
+      "requires": []
+    },
+    "reporting": {
+      "imported": true,
+      "modes": [],
+      "requires": []
+    },
+    "reverse-engineering-analyst": {
+      "imported": false,
+      "modes": [
+        "CTF_LAB",
+        "DIGITAL_FORENSICS"
+      ],
+      "requires": []
+    },
+    "roblox-machinima-director": {
+      "imported": false,
+      "modes": [
+        "ROBLOX_CINEMATICS",
+        "VIDEO_PRODUCTION"
+      ],
+      "requires": [
+        "roblox-master-engineer"
+      ]
+    },
+    "roblox-master-engineer": {
+      "imported": false,
+      "modes": [],
+      "requires": []
+    },
+    "roblox-networking": {
+      "imported": true,
+      "modes": [],
+      "requires": []
+    },
+    "scanner-pipeline": {
+      "imported": true,
+      "modes": [],
+      "requires": []
+    },
+    "secrets-audit": {
+      "imported": true,
+      "modes": [],
+      "requires": []
+    },
+    "security-and-hardening": {
+      "imported": true,
+      "modes": [],
+      "requires": []
+    },
+    "security-auditor": {
+      "imported": false,
+      "modes": [],
+      "requires": []
+    },
+    "security-comms": {
+      "imported": true,
+      "modes": [],
+      "requires": []
+    },
+    "security-start": {
+      "imported": true,
+      "modes": [],
+      "requires": []
+    },
+    "seo-audit": {
+      "imported": true,
+      "modes": [],
+      "requires": []
+    },
+    "shorts-reels-producer": {
+      "imported": false,
+      "modes": [
+        "VIDEO_PRODUCTION"
+      ],
+      "requires": []
+    },
+    "shot-composition": {
+      "imported": true,
+      "modes": [],
+      "requires": []
+    },
+    "siem-detection": {
+      "imported": true,
+      "modes": [],
+      "requires": []
+    },
+    "skill-factory": {
+      "imported": false,
+      "modes": [],
+      "requires": []
+    },
+    "soc-operations": {
+      "imported": true,
+      "modes": [],
+      "requires": []
+    },
+    "software-architect": {
+      "imported": false,
+      "modes": [],
+      "requires": []
+    },
+    "subtitle-voiceover-producer": {
+      "imported": false,
+      "modes": [
+        "VIDEO_PRODUCTION"
+      ],
+      "requires": []
+    },
+    "synthetic-media-detection": {
+      "imported": false,
+      "modes": [
+        "DIGITAL_FORENSICS",
+        "VIDEO_PRODUCTION"
+      ],
+      "requires": []
+    },
+    "synthetic-media-provenance": {
+      "imported": false,
+      "modes": [
+        "VIDEO_PRODUCTION",
+        "AI_ENGINEERING"
+      ],
+      "requires": []
+    },
+    "systematic-debugging": {
+      "imported": true,
+      "modes": [],
+      "requires": []
+    },
+    "testing-and-debugging-engineer": {
+      "imported": false,
+      "modes": [],
+      "requires": []
+    },
+    "threat-hunting": {
+      "imported": true,
+      "modes": [],
+      "requires": []
+    },
+    "threat-intel-analyst": {
+      "imported": false,
+      "modes": [
+        "CYBERSECURITY_DEFENSIVE",
+        "DIGITAL_FORENSICS"
+      ],
+      "requires": []
+    },
+    "threat-modeling": {
+      "imported": true,
+      "modes": [],
+      "requires": []
+    },
+    "unlock": {
+      "imported": true,
+      "modes": [],
+      "requires": []
+    },
+    "unlock-plus": {
+      "imported": false,
+      "modes": [],
+      "requires": []
+    },
+    "variant-analysis": {
+      "imported": true,
+      "modes": [],
+      "requires": []
+    },
+    "verification-before-completion": {
+      "imported": true,
+      "modes": [],
+      "requires": []
+    },
+    "vfx-particle-director": {
+      "imported": false,
+      "modes": [
+        "BLENDER_3D",
+        "ANIMATION_STUDIO",
+        "GAME_DEVELOPMENT"
+      ],
+      "requires": []
+    },
+    "video-composition": {
+      "imported": true,
+      "modes": [],
+      "requires": []
+    },
+    "video-qa-specialist": {
+      "imported": false,
+      "modes": [
+        "VIDEO_PRODUCTION"
+      ],
+      "requires": []
+    },
+    "viral-game-researcher": {
+      "imported": false,
+      "modes": [],
+      "requires": []
+    },
+    "vuln-research": {
+      "imported": true,
+      "modes": [],
+      "requires": []
+    },
+    "web-app": {
+      "imported": true,
+      "modes": [],
+      "requires": []
+    },
+    "web-pentest": {
+      "imported": true,
+      "modes": [],
+      "requires": []
+    },
+    "wireless": {
+      "imported": true,
+      "modes": [],
+      "requires": []
+    },
+    "wireless-security-lab": {
+      "imported": false,
+      "modes": [
+        "AUTHORIZED_PENTEST",
+        "CTF_LAB",
+        "CYBERSECURITY_DEFENSIVE"
+      ],
+      "requires": [
+        "authorized-engagement-operator"
+      ]
+    },
+    "world-building-director": {
+      "imported": false,
+      "modes": [],
+      "requires": []
+    },
+    "youtube-video-producer": {
+      "imported": false,
+      "modes": [
+        "VIDEO_PRODUCTION"
+      ],
+      "requires": []
+    }
+  }
+}

@@ -11,10 +11,11 @@ modes and verification requirements.
 
 **Repository:** <https://github.com/gamerytzombie306-alt/DEVCORE>
 
-**Contents:** 42 skills — 29 original, 13 imported with full provenance —
-plus 34 shared reference documents, validation tooling and a catalogue of 60
-verified upstream sources. A separate `model-lab/` module adds Heretic/model
-behaviour tooling.
+**Contents (V2):** 167 skills — 65 original, 102 imported with full provenance
+from 14 upstream repositories — plus 13 routing modes, a generated skill
+dependency graph, 34 shared reference documents, validation tooling and a
+catalogue of 69 verified upstream sources. A separate `model-lab/` module adds
+local-model behaviour tooling.
 
 ---
 
@@ -88,24 +89,39 @@ Once installed, ask for the outcome, not the skill name:
   → `ai-agent-engineer`, `security-auditor`
 - “Find competitions I can actually enter this quarter.”
   → `competition-opportunity-researcher`, `competition-strategist`
+- “Set up a Wi-Fi audit of my own router.”
+  → `authorized-engagement-operator`, `wireless-security-lab`
+- “This malware sample is suspicious; analyse it safely.”
+  → `malware-analysis-sandbox`, `reverse-engineering-analyst`
+- “Cut a 30s trailer from this footage with captions and loudness checks.”
+  → `cinematic-trailer-editor`, `ffmpeg-automation-engineer`, `video-qa-specialist`
+- “Keep my character consistent across 20 illustrations.”
+  → `character-consistency-director`
 
 The agent chooses skills by matching its description. If a skill does not trigger,
 say “use the `<skill-id>` skill”.
 
 ## Organisation
 
-| Category | Skills | Focus |
-| --- | --- | --- |
-| Game development | 8 | Roblox engineering, security, retention, economy, thumbnails, competitions, release |
-| 3D and creative | 5 | Blender pipeline, characters, worlds, animation, game UI |
-| Software engineering | 3 | Architecture, API integration, testing and debugging |
-| AI and agents | 2 | Agent engineering and workflows |
-| Automation | 1 | CI/CD, cron, webhooks, n8n-style flows |
-| Business | 4 | Revenue, launch, growth, opportunity research |
-| Security | 2 | Application security, dependencies |
-| Quality and release | 2 | QC standards, release verification |
-| Meta | 1 | Creating and maintaining skills |
-| Imported | 12 | Curated upstream skills, pristine and attributed |
+Routing profiles (see [MODES.md](MODES.md)): SOFTWARE_ENGINEERING,
+GAME_DEVELOPMENT, CYBERSECURITY_DEFENSIVE, AUTHORIZED_PENTEST, CTF_LAB,
+DIGITAL_FORENSICS, AI_ENGINEERING, BLENDER_3D, ANIMATION_STUDIO, VIDEO_PRODUCTION,
+ROBLOX_CINEMATICS, BUSINESS_AND_GROWTH, RESEARCH_AND_ANALYSIS.
+
+| Domain | Original | Imported | Focus |
+| --- | --- | --- | --- |
+| Game development | 8 | 0 | Roblox engineering, security, retention, economy, thumbnails, competitions |
+| 3D and creative | 10 | 31 | Blender, rigging, hair, clothing, mocap, facial, VFX, procedural |
+| AI and agents | 10 | 0 | Agents, memory, RAG, MCP, local models, evals, AI security, browser, computer-use |
+| Video and motion | 10 | 11 | YouTube, Shorts, trailers, FFmpeg, motion graphics, audio, captions, QA, machinima |
+| Security | 12 | 53 | Engagement gate, pentest, defence, IR, forensics, malware, RE, OSINT, threat intel |
+| Software engineering | 3 | 0 | Architecture, APIs, testing and debugging |
+| Business and marketing | 4 | 3 | Revenue, launch, growth, pricing, PRD, SEO |
+| Synthetic media | 4 | 0 | Consistency, provenance, consented likeness, detection |
+| Quality and release | 2 | 0 | QC standards, release gate |
+| Automation | 1 | 0 | CI/CD, cron, webhooks, idempotency |
+| Meta | 1 | 0 | Skill authoring and curation |
+| Imported-only families | 0 | 4 | Roblox networking, game feel, debugging, unlock |
 
 The full, generated list is [SKILL_INDEX.md](SKILL_INDEX.md).
 
@@ -120,26 +136,31 @@ installed into `.opencode/skills/`.
 ### V2 documentation
 
 - [V2_ROADMAP.md](V2_ROADMAP.md) — what V2 adds and its domains.
-- [SKILL_CATALOG.md](SKILL_CATALOG.md) — skill catalog.
-- [SECURITY_SKILLS.md](SECURITY_SKILLS.md), [CREATIVE_SKILLS.md](CREATIVE_SKILLS.md), [VIDEO_PRODUCTION_SKILLS.md](VIDEO_PRODUCTION_SKILLS.md) — planned domains.
-- [TEST_REPORT.md](TEST_REPORT.md) — test evidence and blocked items.
-- [SOURCE_PROVENANCE.md](SOURCE_PROVENANCE.md), [REJECTED_CANDIDATES.md](sources/rejected-candidates.md) — source decisions.
-- [INSTALLATION_GUIDE.md](INSTALLATION_GUIDE.md) — installation.
-- [LICENSE_AUDIT.md](LICENSE_AUDIT.md) — licence summary.
+- [SKILL_CATALOG.md](SKILL_CATALOG.md) — skills by domain, with entry points.
+- [MODES.md](MODES.md), [SKILL_GRAPH.md](SKILL_GRAPH.md) — generated routing and dependency views.
+- [SECURITY_SKILLS.md](SECURITY_SKILLS.md), [CREATIVE_SKILLS.md](CREATIVE_SKILLS.md), [VIDEO_PRODUCTION_SKILLS.md](VIDEO_PRODUCTION_SKILLS.md) — domain guides.
+- [TEST_REPORT.md](TEST_REPORT.md) — executed, blocked and not-performed tests.
+- [SOURCE_PROVENANCE.md](SOURCE_PROVENANCE.md), [REJECTED_CANDIDATES.md](REJECTED_CANDIDATES.md) — source decisions.
+- [INSTALLATION.md](INSTALLATION.md), [INSTALLATION_GUIDE.md](INSTALLATION_GUIDE.md) — installation.
+- [LICENSE_AUDIT.md](LICENSE_AUDIT.md), [COMPATIBILITY_MATRIX.md](COMPATIBILITY_MATRIX.md) — licences and agent/tool support.
 
 ## Repository map
 
 ```
 DEVCORE/
 ├── .opencode/skills/     # the library: one directory per skill
+├── modes/                # routing profiles (modes.json)
 ├── references/           # shared checklists, budgets, schemas, templates
 ├── templates/            # skill template, release gate, source record
-├── scripts/              # validator, link checker, secret scanner, builders
-├── sources/              # source-status.csv, import decisions, methodology
+├── scripts/              # validators, link checker, secret scanner, builders
+├── sources/              # source-status.csv, security review, methodology
 ├── audits/               # verification records for this repository
 ├── tests/                # self-tests for the tooling and structure
-├── SKILL_INDEX.md        # generated index
-├── SOURCE_CATALOG.md     # generated catalogue of 60 sources
+├── SKILL_INDEX.md        # generated index (167 skills)
+├── MODES.md              # generated routing profiles
+├── SKILL_GRAPH.md        # generated dependency graph
+├── skill-graph.json      # machine-readable graph
+├── SOURCE_CATALOG.md     # generated catalogue of 69 sources
 ├── INSTALLATION.md       # per-agent installation
 ├── AI_INSTRUCTIONS.md    # how an agent should use this library
 ├── CONTRIBUTING.md       # how to add or fix a skill
@@ -209,8 +230,11 @@ see [LICENSES.md](LICENSES.md) and `licenses/`.
 
 | Component | Status |
 | --- | --- |
-| Original skills (28) | IMPLEMENTED, VALIDATED |
-| Imported skills (12) | IMPLEMENTED, provenance verified |
-| Documentation and indexes | IMPLEMENTED |
-| Validation tooling and self-tests | VALIDATED (see `audits/`) |
-| GitHub publication | **PUBLISHED** — <https://github.com/gamerytzombie306-alt/DEVCORE> (public, verified 2026-12-10) |
+| Original skills (65) | IMPLEMENTED, VALIDATED |
+| Imported skills (102 from 14 upstreams) | IMPLEMENTED, provenance and checksums verified |
+| Routing modes (13) and skill graph | IMPLEMENTED, VALIDATED |
+| Documentation and indexes | IMPLEMENTED, generated files reproducible |
+| Validation tooling and self-tests | VALIDATED — 371 tests passed (see [TEST_REPORT.md](TEST_REPORT.md)) |
+| Video workflow execution test | EXECUTED with FFmpeg 9.1 (see TEST_REPORT) |
+| Blender / wireless / malware-lab execution | BLOCKED — tools not available in the build environment |
+| GitHub publication | **PUBLISHED (V1)**; V2 release tagged `v2.0.0` |

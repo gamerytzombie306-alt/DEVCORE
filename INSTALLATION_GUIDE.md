@@ -1,10 +1,14 @@
 # INSTALLATION_GUIDE
 
-How to install and use DEVCORE, including the separate `model-lab` module.
+How to install DEVCORE V2 (167 skills) and the optional `model-lab` module.
 
-## DEVCORE skills (OpenCode)
+Every skill is a directory containing `SKILL.md`. There is no daemon, no hook and
+no network service. Tools (Blender, FFmpeg, Playwright...) are only needed to
+execute a skill's workflow, never to load it.
 
-Project-level:
+## OpenCode
+
+### Project-level (recommended)
 
 ```bash
 cd /path/to/your-project
@@ -12,79 +16,135 @@ mkdir -p .opencode
 cp -R /path/to/DEVCORE/.opencode/skills .opencode/skills
 ```
 
-Global:
+OpenCode scans `.opencode/skills` from the working directory upward, so a root
+install covers subdirectories.
+
+### Global
 
 ```bash
 mkdir -p ~/.config/opencode/skills
 cp -R /path/to/DEVCORE/.opencode/skills/* ~/.config/opencode/skills/
 ```
 
-Claude Code: copy into `~/.claude/skills/` or `.claude/skills/`.
+### Reference without copying
 
-## unlock skill (imported, AGPL-3.0)
+```jsonc
+// opencode.jsonc
+{
+  "$schema": "https://opencode.ai/config.json",
+  "skills": ["~/projects/DEVCORE/.opencode/skills"]
+}
+```
 
-`unlock` is the real Mark Kashef / Prompt Advisers skill, imported byte-identical
-from https://github.com/promptadvisers/unlock (commit `80da901`) with its AGPL
-licence and attribution preserved.
+### Install one routing profile only
+
+A mode is a curated set of skills (`modes/modes.json`, rendered in `MODES.md`).
+To install just one:
 
 ```bash
-cp -R /path/to/DEVCORE/.opencode/skills/unlock /path/to/your-project/.opencode/skills/
-# or for Claude Code / Codex:
-cp -R /path/to/DEVCORE/.opencode/skills/unlock ~/.claude/skills/unlock
-cp -R /path/to/DEVCORE/.opencode/skills/unlock ~/.codex/skills/unlock
+python3 - <<'EOF'
+import json, shutil, os
+mode = "VIDEO_PRODUCTION"                     # change this
+src = "DEVCORE/.opencode/skills"
+dst = ".opencode/skills"
+skills = json.load(open("DEVCORE/modes/modes.json"))["modes"][mode]["skills"]
+os.makedirs(dst, exist_ok=True)
+for s in skills:
+    shutil.copytree(os.path.join(src, s), os.path.join(dst, s), dirs_exist_ok=True)
+print(f"installed {len(skills)} skills for {mode}")
+EOF
 ```
 
-Requirements: `git`, `uv`, Python 3.11+, and enough disk (a full model copy plus
-~5 GB). `python3 .opencode/skills/unlock/scripts/doctor.py` checks the machine
-before anything is downloaded. The skill edits only local downloadable models
-with Heretic; it does not unlock hosted chatbots or bypass account controls.
+This keeps the context small: fewer skill descriptions are advertised per session.
 
-## model-lab module
-
-The `model-lab/` directory is a standalone module (deliberately separate from
-the 40 skills in `.opencode/skills/`). It is not an agent skill; it is a set of
-CLI tools plus documentation.
-
-Structure:
-
-```
-model-lab/
-├── SKILL.md
-├── references/
-├── scripts/
-├── templates/
-```
-
-Usage (from the repository root):
+## Claude Code
 
 ```bash
-# Environment check (no installs, no downloads)
-python3 model-lab/scripts/check_deps.py
-
-# List candidate models (no downloads)
-python3 model-lab/scripts/discover_models.py
-
-# Prepare an experiment (requires the model file to exist locally)
-cp model-lab/templates/experiment-config.toml work/config.toml
-# edit work/config.toml: model (local path), behavior, method, trials, probes
-python3 model-lab/scripts/prepare_experiment.py work/config.toml
+mkdir -p ~/.claude/skills         # global
+# or: mkdir -p .claude/skills     # project
+cp -R DEVCORE/.opencode/skills/* <destination>/
 ```
 
-Requirements for the actual Heretic runs: Python >= 3.10, PyTorch >= 2.6,
-and the `heretic` CLI (`pip install -U heretic-llm`). Hardware: GPU strongly
-recommended (CUDA/ROCm); see `model-lab/references/hardware-requirements.md`.
+## AntiGem
 
-## Updating
+AntiGem runs an OpenCode-compatible harness:
 
 ```bash
-git pull
-cp -R DEVCORE/.opencode/skills/<id> /path/to/project/.opencode/skills/   # for skills
-# for model-lab: copy the model-lab/ directory if you use it
+mkdir -p "$HOME/projects/<project>/.opencode"
+cp -R /path/to/DEVCORE/.opencode/skills "$HOME/projects/<project>/.opencode/"
 ```
 
-## Removing
+## Other Agent Skills tools
+
+Copy skill directories into the configured discovery path. Requirements:
+`SKILL.md` at the directory root, YAML frontmatter with `name` and `description`,
+and relative paths that resolve inside the skill directory.
+
+## Verify
+
+```bash
+# the file exists and frontmatter parses
+head -8 .opencode/skills/roblox-master-engineer/SKILL.md
+# the whole installed tree is valid
+python3 DEVCORE/scripts/validate_skills.py     # run from the DEVCORE repo
+```
+
+Then start a session and ask for an outcome ("audit this remote for exploits"),
+or name the skill explicitly: "use the `multiplayer-security-auditor` skill".
+
+## Tool prerequisites
+
+| Workflow | Install |
+| --- | --- |
+| Video | `pkg install ffmpeg` or <https://ffmpeg.org> |
+| 3D | Blender <https://www.blender.org> |
+| Browser automation | `npm i -D @playwright/test && npx playwright install` |
+| Local models | Ollama / llama.cpp / vLLM |
+| Roblox | Roblox Studio, Rojo optional |
+| Security labs | nmap, ffuf, sqlmap, Burp/ZAP, aircrack-ng, Ghidra, Volatility, Sleuthkit |
+
+Many security tools are GPL/AGPL: install them for your own use; DEVCORE does not
+bundle them.
+
+## model-lab (optional module)
+
+`model-lab/` is a separate experimental module for local model behaviour work.
+It is not part of the routed skill modes.
+
+```bash
+cat model-lab/SKILL.md        # read prerequisites first
+```
+
+`unlock` / `unlock-plus` are AGPL-3.0-or-later and are **not** covered by the
+repository's MIT licence. If you redistribute DEVCORE, treat them as a separate
+module (see `LICENSE_AUDIT.md`).
+
+## Update
+
+```bash
+cd DEVCORE && git pull
+# re-copy only what you installed
+cp -R .opencode/skills/<id> /path/to/project/.opencode/skills/
+```
+
+Imported skills change upstream: read `UPSTREAM.md` in the skill for the pinned
+commit and update by replacing the whole directory.
+
+## Remove
 
 ```bash
 rm -rf .opencode/skills/<skill-id>
-rm -rf model-lab/   # if not needed
 ```
+
+Remove the `skills` entry from `opencode.json` too if you added one.
+
+## Troubleshooting
+
+| Symptom | Cause | Fix |
+| --- | --- | --- |
+| Skill not listed | wrong path | confirm `<root>/<id>/SKILL.md` |
+| Listed but never used | weak description match | name the skill in the prompt |
+| Name shows as folder | missing frontmatter | restore the YAML block |
+| Reference missing | copied only `SKILL.md` | copy the whole directory |
+| Two skills, same ID | duplicate install | keep one source; the later source wins |
+| Tool command fails | prerequisite missing | see the table above |

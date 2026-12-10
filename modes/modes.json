@@ -1,0 +1,251 @@
+{
+  "$comment": "Routing profiles for DEVCORE V2. Each mode lists only the skills needed for that task shape; skills are loaded lazily by description. Every id must exist in .opencode/skills/. Generated docs: MODES.md.",
+  "version": 1,
+  "modes": {
+    "SOFTWARE_ENGINEERING": {
+      "description": "Application and service code: architecture, APIs, tests, debugging, security review.",
+      "skills": [
+        "software-architect",
+        "api-integration-engineer",
+        "testing-and-debugging-engineer",
+        "systematic-debugging",
+        "verification-before-completion",
+        "security-auditor",
+        "dependency-auditor",
+        "performance-optimization",
+        "browser-automation-engineer",
+        "quality-control-director",
+        "release-verifier",
+        "automation-engineer"
+      ]
+    },
+    "GAME_DEVELOPMENT": {
+      "description": "Game systems, economy, retention, multiplayer security and mobile performance.",
+      "skills": [
+        "roblox-master-engineer",
+        "multiplayer-security-auditor",
+        "roblox-networking",
+        "game-feel",
+        "game-retention-engineer",
+        "game-economy-balancer",
+        "mobile-performance-engineer",
+        "game-ui-ux-director",
+        "game-thumbnail-director",
+        "viral-game-researcher",
+        "release-verifier",
+        "audio-design-engineer"
+      ]
+    },
+    "CYBERSECURITY_DEFENSIVE": {
+      "description": "Blue team: threat modelling, detection, hunting, incident response, governance.",
+      "skills": [
+        "security-auditor",
+        "security-and-hardening",
+        "threat-modeling",
+        "threat-intel-analyst",
+        "incident-response-commander",
+        "incident-triage",
+        "siem-detection",
+        "soc-operations",
+        "threat-hunting",
+        "breach-patterns",
+        "log-watch",
+        "personal-opsec",
+        "privacy-engineering",
+        "ai-risk-management",
+        "prompt-injection",
+        "ai-app-security-tester",
+        "agent-supply-chain-audit",
+        "secrets-audit",
+        "patch-sweep",
+        "control-audit",
+        "csf-mapping"
+      ]
+    },
+    "AUTHORIZED_PENTEST": {
+      "description": "Authorized offensive testing with a written scope. Requires an engagement record.",
+      "skills": [
+        "authorized-engagement-operator",
+        "web-pentest",
+        "recon",
+        "osint-recon",
+        "api-audit",
+        "iam-audit",
+        "cloud-audit",
+        "container-audit",
+        "cicd-security",
+        "red-team-engagement",
+        "exploitation",
+        "post-exploitation",
+        "privilege-escalation",
+        "reporting",
+        "evidence-hygiene",
+        "finding-triage",
+        "business-logic-testing",
+        "fuzzing-harness",
+        "vuln-research",
+        "wireless-security-lab",
+        "wireless"
+      ]
+    },
+    "CTF_LAB": {
+      "description": "Practice environments: CTFs, deliberately vulnerable apps, crackmes.",
+      "skills": [
+        "ctf-coach",
+        "reverse-engineering-analyst",
+        "exploitation",
+        "privilege-escalation",
+        "crypto-audit",
+        "disk-forensics",
+        "malware-triage",
+        "fuzzing-harness",
+        "variant-analysis",
+        "native-code-review",
+        "web-app",
+        "osint",
+        "reporting"
+      ]
+    },
+    "DIGITAL_FORENSICS": {
+      "description": "Evidence preservation and analysis after an incident.",
+      "skills": [
+        "digital-forensics-investigator",
+        "disk-forensics",
+        "malware-analysis-sandbox",
+        "malware-triage",
+        "reverse-engineering-analyst",
+        "breach-patterns",
+        "incident-response-commander",
+        "evidence-hygiene",
+        "threat-intel-analyst",
+        "osint-investigator"
+      ]
+    },
+    "AI_ENGINEERING": {
+      "description": "Agents, RAG, MCP, local models, evaluation and AI security.",
+      "skills": [
+        "ai-agent-engineer",
+        "agent-workflow-designer",
+        "agent-memory-systems",
+        "rag-systems-engineer",
+        "mcp-server-developer",
+        "local-model-integrator",
+        "ai-evaluation-engineer",
+        "ai-app-security-tester",
+        "prompt-injection",
+        "browser-automation-engineer",
+        "computer-use-workflows",
+        "automation-engineer"
+      ]
+    },
+    "BLENDER_3D": {
+      "description": "Modelling, materials, UVs, rendering and game-ready export in Blender.",
+      "skills": [
+        "blender-core",
+        "blender-asset-engineer",
+        "blender-export-pipelines",
+        "blender-game-optimization",
+        "blender-retopology-uv",
+        "blender-pbr-materials",
+        "blender-texturing",
+        "blender-texture-baking",
+        "blender-sculpting",
+        "blender-hardsurface-modeling",
+        "blender-geometry-nodes",
+        "blender-environment-kits",
+        "blender-lighting-lookdev",
+        "blender-rendering",
+        "blender-scene-setup",
+        "blender-asset-qa",
+        "blender-workflow-recipes",
+        "3d-character-art-director",
+        "procedural-generation-engineer"
+      ]
+    },
+    "ANIMATION_STUDIO": {
+      "description": "Rigging, animation, mocap, facial, VFX and stylised motion.",
+      "skills": [
+        "animation-pipeline-engineer",
+        "blender-animation",
+        "blender-character-rigging",
+        "blender-facial-shapekeys",
+        "blender-clothing",
+        "blender-hair-grooming",
+        "facial-animation-director",
+        "motion-capture-pipeline",
+        "cinematic-camera-director",
+        "motion-design",
+        "anime-style-animation-director",
+        "character-consistency-director",
+        "vfx-particle-director",
+        "blender-simulation",
+        "blender-stylized-npr"
+      ]
+    },
+    "VIDEO_PRODUCTION": {
+      "description": "Long-form, shorts, trailers, motion graphics, audio, captions and QA.",
+      "skills": [
+        "youtube-video-producer",
+        "shorts-reels-producer",
+        "cinematic-trailer-editor",
+        "ffmpeg-automation-engineer",
+        "motion-graphics-designer",
+        "audio-design-engineer",
+        "subtitle-voiceover-producer",
+        "video-qa-specialist",
+        "video-composition",
+        "remotion-motion-graphics",
+        "motion-studio",
+        "manim-animation",
+        "diagram-animation",
+        "beat-sync-editing",
+        "motion-effects",
+        "motion-art-direction",
+        "shot-composition",
+        "synthetic-media-provenance",
+        "consented-likeness-workflow",
+        "synthetic-media-detection"
+      ]
+    },
+    "ROBLOX_CINEMATICS": {
+      "description": "Machinima, trailers and cutscenes recorded inside Roblox.",
+      "skills": [
+        "roblox-machinima-director",
+        "cinematic-camera-director",
+        "cinematic-previs",
+        "animation-pipeline-engineer",
+        "blender-animation",
+        "roblox-master-engineer",
+        "video-qa-specialist",
+        "audio-design-engineer",
+        "shot-composition"
+      ]
+    },
+    "BUSINESS_AND_GROWTH": {
+      "description": "Revenue, pricing, launch, marketing and competition strategy.",
+      "skills": [
+        "business-revenue-strategist",
+        "pricing",
+        "product-launch-engineer",
+        "marketing-and-growth-strategist",
+        "competition-opportunity-researcher",
+        "competition-strategist",
+        "create-prd",
+        "seo-audit",
+        "game-thumbnail-director",
+        "viral-game-researcher"
+      ]
+    },
+    "RESEARCH_AND_ANALYSIS": {
+      "description": "Sourcing, verification, intelligence and evaluation for decisions.",
+      "skills": [
+        "osint-investigator",
+        "threat-intel-analyst",
+        "viral-game-researcher",
+        "competition-opportunity-researcher",
+        "ai-evaluation-engineer",
+        "quality-control-director"
+      ]
+    }
+  }
+}

@@ -121,11 +121,14 @@ def check_dir(path: str):
                 errors.append(f"{skill_id}: placeholder text found: {ph}")
 
     # Code-span paths to shared references must resolve (they are often not
-    # markdown links, so the link checker cannot see them).
-    for rel in re.findall(r"`((?:\.\./)+\S+?\.(?:md|py|sh))`", body):
-        target = os.path.normpath(os.path.join(path, rel))
-        if not os.path.exists(target):
-            errors.append(f"{skill_id}: referenced path does not exist: {rel}")
+    # markdown links, so the link checker cannot see them). Imported skills are
+    # pristine upstream content and may reference sibling upstream skills; their
+    # paths are reported by check_links.py instead, never patched.
+    if not imported:
+        for rel in re.findall(r"`((?:\.\./)*references/\S+?\.(?:md|py|sh))`", body):
+            target = os.path.normpath(os.path.join(path, rel))
+            if not os.path.exists(target):
+                errors.append(f"{skill_id}: referenced path does not exist: {rel}")
 
     # Imports must have a valid provenance file and intact checksums.
     if imported:

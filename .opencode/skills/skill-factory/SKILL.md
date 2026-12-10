@@ -103,7 +103,7 @@ Optional: rules/non-negotiables, budgets, templates, examples.
 
 ### 5. Add references, not bloat
 
-Move long tables, schemas and examples to `references/*.md` and link them. The main
+Move long tables, schemas and examples to a `references/` subdirectory and link them. The main
 file stays scannable.
 
 ### 6. Validate

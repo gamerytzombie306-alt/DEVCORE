@@ -1,49 +1,72 @@
 # SKILL_CATALOG
 
-A complete catalog of DEVCORE skills (the 40 skills in `.opencode/skills/`).
-Machine-readable companion: [SKILL_INDEX.md](SKILL_INDEX.md).
+What is in DEVCORE V2, by domain. Full generated list: [SKILL_INDEX.md](SKILL_INDEX.md).
+Routing profiles: [MODES.md](MODES.md). Machine-readable graph: `skill-graph.json`.
 
-| Skill | Type | Description |
+Totals: **167 skills** - 65 original, 102 imported from 14 upstream repositories.
+
+## Original skills by domain (65)
+
+| Domain | Count | What it covers |
 | --- | --- | --- |
-| `competition-strategist` | original | Find, verify, rank and execute game-development competitions, game jams, grants and showcases — eligibility, deadlines, judging criteria, prizes and submission ... |
-| `game-economy-balancer` | original | Design and balance virtual economies for Roblox and mobile games — sources, sinks, currency curves, pricing, inflation control, progression pacing and fair mone... |
-| `game-retention-engineer` | original | Diagnose and improve D1/D7/D30 retention in Roblox and mobile games using cohort thinking, progression pacing, session structure and comeback mechanics. |
-| `game-thumbnail-director` | original | Design and evaluate Roblox/mobile game thumbnails and icons that earn the click without lying about the game. |
-| `mobile-performance-engineer` | original | Profile and fix performance on low-end Android and iOS devices for games and apps — frame budget, draw calls, memory, load time, thermal throttling and battery. |
-| `multiplayer-security-auditor` | original | Audit server-authoritative multiplayer games (Roblox and backend services) for exploitability — remote trust, speed/teleport, duplication, stat manipulation, sa... |
-| `roblox-master-engineer` | original | Build, refactor and ship production Roblox experiences (Luau, server-authoritative multiplayer, DataStore persistence, mobile-first UI). |
-| `viral-game-researcher` | original | Research why a Roblox or mobile game is trending and turn the finding into a testable design hypothesis. |
-| `3d-character-art-director` | original | Direct stylised 3D character art from brief to engine-ready avatar — proportions, silhouette, colour scripting, modular clothing, rig-ready topology, face/shape... |
-| `animation-pipeline-engineer` | original | Build game animation pipelines — rig standards, animation clips, root motion, state machines, blending, retargeting, import settings and performance. |
-| `blender-asset-engineer` | original | Produce game-ready assets in Blender — modelling, retopology, UVs, PBR materials, baking, rigging basics, LODs and export to Roblox/Unity/Unreal/glTF with verif... |
-| `game-ui-ux-director` | original | Design game UI/UX for touch and PC — HUD hierarchy, thumb-zone layouts, onboarding, menus, shop and settings flows, accessibility and readability at small sizes... |
-| `world-building-director` | original | Design coherent game worlds and levels — environment kits, modular layout, sightlines, traversal pacing, biome palettes and performance-aware density. |
-| `api-integration-engineer` | original | Integrate third-party APIs safely — contract discovery, auth, pagination, rate limits, retries, webhooks, versioning and failure handling. |
-| `software-architect` | original | Design and review software architecture — module boundaries, data flow, state ownership, failure modes, ADRs and migration paths. |
-| `testing-and-debugging-engineer` | original | Find and fix defects systematically — reproduce, isolate, root-cause, fix, and prove with a regression test. |
-| `agent-workflow-designer` | original | Design multi-step and multi-agent workflows — decomposition, handoffs, state passing, parallelism, review gates and failure recovery. |
-| `ai-agent-engineer` | original | Build reliable AI agents — tool design, context engineering, loop control, guardrails, evaluation and cost/latency budgets. |
-| `automation-engineer` | original | Build reliable automations — CI/CD, scheduled jobs, webhooks, n8n/Make/Zapier-style flows and shell pipelines — with idempotency, retries, observability and sec... |
-| `business-revenue-strategist` | original | Build honest revenue plans for games, products and freelance work — pricing, unit economics, scenarios, break-even and cash-flow risk. |
-| `competition-opportunity-researcher` | original | Discover and verify real opportunities — competitions, grants, jams, bounties, freelance gigs and publishing calls — with evidence, deadlines, eligibility and s... |
-| `marketing-and-growth-strategist` | original | Plan ethical growth for games and small products — positioning, channel selection, content loops, creator outreach, store optimisation and measurement. |
-| `product-launch-engineer` | original | Plan and execute a product or game launch — readiness gates, store assets, staged rollout, launch-day runbook, metrics, and post-launch iteration. |
-| `dependency-auditor` | original | Audit third-party dependencies and supply-chain risk — licences, vulnerabilities, maintenance health, install scripts, pinning and removal plans. |
-| `security-auditor` | original | Audit code, applications and AI-agent setups for security defects — threat modelling, OWASP, authn/authz, input handling, secrets, SSRF, prompt injection and su... |
-| `quality-control-director` | original | Define and enforce quality standards across a codebase or content pipeline — definition of done, review rubrics, defect taxonomies, release gates and quality me... |
-| `release-verifier` | original | Run a repeatable pre-release verification gate for games and apps — build integrity, save compatibility, device matrix, exploit smoke test, store metadata, roll... |
-| `skill-factory` | original | Create, review, version and maintain agent skills in the Agent Skills format — triggers, workflows, checklists, references, validation and upstream provenance. |
-| `blender-core` | imported | Foundation for any Blender 5.2+ task an agent drives - running bpy via MCP (live) or headless CLI, context overrides, locale-safe node lookup, enum discovery, 5... |
-| `blender-export-pipelines` | imported | Export from Blender 5.3 with verified presets - Roblox (FBX/glTF, cages, R15, SurfaceAppearance), Unity (FBX, Humanoid), Unreal (FBX skeletal, Nanite, UCX), God... |
-| `blender-game-optimization` | imported | Optimize Blender assets for real-time engines - triangle/material/texture/bone budgets per platform (mobile, Roblox, web, VR, console, PC), LOD chains, decimati... |
-| `create-prd` | imported | Create a lean, decision-ready Product Requirements Document with an 8-section template: summary, contacts, background, objective, market segments, value proposi... |
-| `game-feel` | imported | > |
-| `performance-optimization` | imported | Optimizes application performance across frontend, backend, queries, and databases. |
-| `pricing` | imported | When the user wants to set pricing and packaging, or asks what to charge, whether to raise prices, or how to move existing customers: tiers, value metrics, per-... |
-| `roblox-networking` | imported | > |
-| `security-and-hardening` | imported | Hardens code against vulnerabilities. |
-| `seo-audit` | imported | Run a full-site SEO audit and return a scored, prioritized report. |
-| `systematic-debugging` | imported | Use when encountering any bug, test failure, or unexpected behavior, before proposing fixes |
-| `verification-before-completion` | imported | Use when about to claim work is complete, fixed, or passing, before committing or creating PRs - requires running verification commands and confirming output be... |
+| Game development | 8 | Roblox engineering, retention, economy, thumbnails, competitions, viral research |
+| 3D and creative | 10 | Blender pipeline, characters, worlds, animation, UI, mocap, facial, camera, VFX, procedural |
+| Software engineering | 3 | Architecture, API integration, testing/debugging |
+| AI and agents | 10 | Agent engineering, workflows, memory, RAG, MCP, local models, evals, AI security, browser, computer-use |
+| Automation | 1 | CI/CD, cron, webhooks, idempotency |
+| Business and marketing | 4 | Revenue, launch, growth, opportunity research |
+| Security | 12 | Engagement gate, wireless, forensics, malware, RE, OSINT, threat intel, IR, CTF, audit, multiplayer, dependencies |
+| Quality and release | 2 | QC standards, release gate |
+| Video | 10 | YouTube, Shorts, trailers, FFmpeg, motion graphics, audio, captions, QA, machinima, anime-style |
+| Synthetic media | 4 | Consistency, provenance, consented likeness, detection |
+| Meta | 1 | Skill authoring and curation |
 
-Total skills: **40** (original: 28, imported: 12).
+## Imported skills (102)
+
+Grouped by upstream family; commits and licences in [SOURCE_PROVENANCE.md](SOURCE_PROVENANCE.md).
+
+| Family | Skills | Representative capabilities |
+| --- | --- | --- |
+| Blender deep-dive (EL4CTEO) | 25 | modelling, rigging, clothing, hair, facial keys, PBR, baking, sculpting, retopo/UV, geometry nodes, lighting, rendering, simulation, NPR, export |
+| Security suite (briiirussell) | 42 | threat modelling, OWASP/API/cloud/container/IAM audits, CI/CD, secrets, prompt injection, IR, SIEM, hunting, forensics, malware triage, web pentest, fuzzing, mobile, crypto, privacy |
+| Blender foundation (Rwijngaarden) | 3 | core execution, optimisation, export pipelines |
+| Motion/video (aminghaseminia) | 5 | video composition, Remotion, motion studio, motion design, Manim |
+| Motion craft (VisualxIntelligence) | 6 | cinematic previs, shot composition, motion art direction, beat-sync, diagram animation, motion effects |
+| Offensive labs (kekurttel) | 7 | exploitation, OSINT, post-exploitation, privesc, reporting, web app, wireless |
+| Bug bounty (murrtada) | 4 | methodology, evidence hygiene, GraphQL, LLM/AI hunting |
+| Game dev (gamedev-skills) | 2 | Roblox networking, game feel |
+| Agent skills (addyosmani) | 2 | security hardening, performance optimisation |
+| Debugging (obra/superpowers) | 2 | systematic debugging, verification before completion |
+| Product/marketing | 2 | create-prd (phuryn), pricing (coreyhaines31) |
+| SEO (AgriciDaniel) | 1 | seo-audit |
+| Unlock (promptadvisers) | 1 | local model behaviour analysis (AGPL - isolated module) |
+
+## Entry points by task
+
+| I need to... | Start with |
+| --- | --- |
+| Ship a Roblox update | `roblox-master-engineer` -> `release-verifier` |
+| Audit a game for exploits | `multiplayer-security-auditor` + `roblox-networking` |
+| Diagnose falling retention | `game-retention-engineer` |
+| Balance an economy | `game-economy-balancer` (+ `pricing`) |
+| Test a web app I own | `authorized-engagement-operator` -> `web-pentest` |
+| Respond to an incident | `incident-response-commander` |
+| Analyse a malware sample | `malware-analysis-sandbox` |
+| Solve a CTF | `ctf-coach` |
+| Build an agent | `ai-agent-engineer` (+ `mcp-server-developer`, `agent-memory-systems`) |
+| Build a RAG app | `rag-systems-engineer` |
+| Evaluate an AI feature | `ai-evaluation-engineer` |
+| Model a character | `blender-asset-engineer` + `3d-character-art-director` |
+| Rig and animate | `animation-pipeline-engineer` + `blender-character-rigging` |
+| Edit a YouTube video | `youtube-video-producer` |
+| Cut a short | `shorts-reels-producer` |
+| Render and QA a video | `ffmpeg-automation-engineer` -> `video-qa-specialist` |
+| Publish AI-assisted media | `synthetic-media-provenance` |
+| Plan revenue | `business-revenue-strategist` |
+| Find competitions | `competition-opportunity-researcher` |
+
+## Not included
+
+Sexual/explicit synthetic media, non-consensual likeness use, unauthorized
+offensive tooling, malware, and unlicensed upstream content. See
+[REJECTED_CANDIDATES.md](REJECTED_CANDIDATES.md).

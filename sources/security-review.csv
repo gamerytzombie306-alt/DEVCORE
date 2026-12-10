@@ -1,0 +1,17 @@
+repository,commit,license,install_hooks,runtime_network,executables,suspicious_patterns,prompt_injection,verdict,notes,reviewed
+briiirussell/cybersecurity-skills,b198754,MIT,none,none,examples/target only,none found,none found,CLEARED,"Deliberately vulnerable demo app under examples/target: never deploy. 42 skills imported.",2026-12-10
+kekurttel/pentest-skills,d7a865e,MIT,install.sh (not imported),none,skill scripts + benchmark labs,curl|bash in README (not imported),none found,CLEARED WITH LIMITS,"Offensive payload examples for labs. install.sh was neither imported nor executed. 7 skills imported.",2026-12-10
+murrtada/bug-bounty-agent-skills,0a69db3,MIT,install.sh (not imported),none,2 helper scripts,none found,payload examples only,CLEARED WITH LIMITS,"Offensive and defensive hunting content. 4 skills imported; 3 rejected for missing frontmatter.",2026-12-10
+EL4CTEO/blender-skills,6a3a46f,MIT,install/ (not imported),none,bpy scripts,requires real Blender operator,requires real Blender operator,CLEARED,"bpy scripts only run inside Blender. 25 skills imported.",2026-12-10
+aminghaseminia/blender-animation-skill,a49faba,MIT,none,none,render.sh doctor.py,requires Blender/FFmpeg,not applicable,CLEARED,"Tool prerequisites documented; execution BLOCKED here (no Blender/FFmpeg). 5 skills imported.",2026-12-10
+VisualxIntelligence/motion-tools-and-skills,70be7dd,MIT,none,none,project assets,100 MB repo,not applicable,CLEARED,"6 small guide directories imported; heavy assets left upstream.",2026-12-10
+gamedev-skills/awesome-gamedev-agent-skills,38c4a02,Apache-2.0,none,none,none,none found,none found,CLEARED,"V1 import.",2026-12-10
+Rwijngaarden/blender_skills,b1b21df,MIT,none,none,bpy scripts,requires Blender,requires Blender,CLEARED,"V1 import.",2026-12-10
+obra/superpowers,22f0b46,MIT,none,none,debug helper shell script,none found,none found,CLEARED,"V1 import. Helper not executed.",2026-12-10
+addyosmani/agent-skills,57d90c8,MIT,none,none,none,none found,none found,CLEARED,"V1 import.",2026-12-10
+phuryn/pm-skills,9af7bfd,MIT,none,none,none,none found,none found,CLEARED,"V1 import.",2026-12-10
+coreyhaines31/marketingskills,e3c5fbb,MIT,none,none,none,none found,none found,CLEARED,"V1 import.",2026-12-10
+AgriciDaniel/claude-seo,b209a09,MIT,none,none,none,none found,none found,CLEARED,"V1 import.",2026-12-10
+promptadvisers/unlock,80da901,AGPL-3.0-or-later,setup.py,none (user-confirmed downloads),python,model download + heretic clone,not applicable,CLEARED WITH LIMITS,"AGPL: isolated module. setup.py performs network installs; not executed in DEVCORE validation.",2026-12-10
+hardw00t/ai-security-arsenal,a1a68f7,none,unknown,setup scripts download tools,offensive scripts,none found,payload files,REJECTED,"No licence: all rights reserved. Not imported.",2026-12-10
+clonn/awesome-agent-video-skills,5747288,MIT,none,experiments,experiment scripts,none found,not applicable,CATALOGUED,"No SKILL.md: not loadable as a skill.",2026-12-10

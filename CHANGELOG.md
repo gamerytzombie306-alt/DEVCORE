@@ -4,6 +4,69 @@ All notable changes to DEVCORE. Format follows Keep a Changelog; versions follow
 Semantic Versioning. Per-skill version bumps are recorded in the skill
 frontmatter (`metadata.devcore.version`).
 
+## [2.0.0] - 2026-12-10
+
+DEVCORE V2 - maximum capability expansion. V1 skills, imports and provenance are preserved unchanged.
+
+### Summary
+- **167 skills**: 65 original, 102 imported from 14 upstream repositories.
+- **13 routing modes** (`modes/modes.json`, generated `MODES.md`).
+- **Skill dependency graph** (`skill-graph.json`, `SKILL_GRAPH.md`).
+- **Registries**: provenance and licence audit generated from `UPSTREAM.md`;
+  security review metadata in `sources/security-review.csv`.
+
+### Added - security research (10 originals)
+`authorized-engagement-operator` (authorization gate), `wireless-security-lab`,
+`digital-forensics-investigator`, `malware-analysis-sandbox`,
+`reverse-engineering-analyst`, `osint-investigator`, `threat-intel-analyst`,
+`incident-response-commander`, `ai-app-security-tester`, `ctf-coach`.
+Imported 53 security skills from briiirussell/cybersecurity-skills (42),
+kekurttel/pentest-skills (7) and murrtada/bug-bounty-agent-skills (4).
+
+### Added - AI engineering (7 originals)
+`rag-systems-engineer`, `mcp-server-developer`, `local-model-integrator`,
+`ai-evaluation-engineer`, `browser-automation-engineer`,
+`computer-use-workflows`, `agent-memory-systems`.
+
+### Added - 3D, animation and cinematic (5 originals)
+`motion-capture-pipeline`, `facial-animation-director`,
+`cinematic-camera-director`, `vfx-particle-director`,
+`procedural-generation-engineer`.
+Imported 25 Blender skills from EL4CTEO/blender-skills and 5 from
+aminghaseminia/blender-animation-skill, without duplicating existing IDs.
+
+### Added - video production (10 originals)
+`youtube-video-producer`, `shorts-reels-producer`, `cinematic-trailer-editor`,
+`ffmpeg-automation-engineer`, `motion-graphics-designer`, `audio-design-engineer`,
+`subtitle-voiceover-producer`, `video-qa-specialist`, `roblox-machinima-director`,
+`anime-style-animation-director` (non-explicit).
+Imported 6 motion/video skills from VisualxIntelligence/motion-tools-and-skills.
+
+### Added - original character and synthetic media (4 originals)
+`character-consistency-director`, `synthetic-media-provenance` (C2PA),
+`consented-likeness-workflow`, `synthetic-media-detection`.
+
+### Added - tooling
+- `scripts/build_modes.py`, `scripts/build_graph.py`, `scripts/build_provenance.py`.
+- `modes/modes.json`, `sources/security-review.csv`.
+- Extended `scripts/check_all.sh` and `tests/test_devcore.py` (371 tests).
+
+### Changed
+- `README.md`, `V2_ROADMAP.md`, `SKILL_CATALOG.md`, `SECURITY_SKILLS.md`,
+  `CREATIVE_SKILLS.md`, `VIDEO_PRODUCTION_SKILLS.md`, `COMPATIBILITY_MATRIX.md`,
+  `INSTALLATION_GUIDE.md`, `TEST_REPORT.md`, `SOURCE_PROVENANCE.md`,
+  `LICENSE_AUDIT.md`, `SOURCE_CATALOG.md`, `SKILL_INDEX.md`.
+- Source catalogue grew from 60 to 69 verified sources.
+
+### Rejected
+`hardw00t/ai-security-arsenal` (no licence), `clonn/awesome-agent-video-skills`
+(no SKILL.md), murrtada `bb-report`/`bb-verify`/`bb-handoff` (no frontmatter).
+See `REJECTED_CANDIDATES.md`.
+
+### Out of scope by policy
+Sexual or explicit synthetic media, non-consensual likeness use, unauthorized
+offensive action.
+
 ## [Unreleased] — 2026-12-10
 
 ### Added

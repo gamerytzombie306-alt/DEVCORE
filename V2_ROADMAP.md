@@ -1,93 +1,67 @@
 # V2_ROADMAP
 
-DEVCORE V2 — Maximum Capability Expansion
-Status: IN PROGRESS (unlock skill installed from its official GitHub repo; model-lab module added; domains A-D pending)
+DEVCORE V2 - Maximum Capability Expansion.
+Status: **IMPLEMENTED and VALIDATED** on 2026-12-10 (a few creative executions are
+BLOCKED by missing desktop tools; see TEST_REPORT.md).
 
 ## What V2 preserves from V1
-- All 28 original skills (roblox-master-engineer, game-retention-engineer, release-verifier, etc.)
-- All 12 imported skills with `UPSTREAM.md` provenance and SHA-256 checksums
-- All licences, attribution, commit SHAs
-- The 34 shared references, templates, scripts, sources catalogues
-- V1 tagged and preserved (`v0.1.0` on `main`)
 
-## New domains to build
+- All 28 V1 original skills, unchanged.
+- All 12 V1 imported skills with `UPSTREAM.md` provenance, commit SHAs and SHA-256 checksums.
+- All licence texts and attribution.
+- The 34 shared references, templates, scripts and source catalogues.
+- V1 is tagged (`v0.1.0`, `v1.0.0`) and kept on `main`/`v1-stable`.
+- `v2-pre-expansion` marks the tree before this expansion.
+
+## What V2 adds
+
+| Area | Delivered |
+| --- | --- |
+| Skills | 167 total: 65 original, 102 imported (was 40) |
+| Security research | 10 new originals + 53 imported security skills |
+| AI engineering | 7 new originals (RAG, MCP, local models, evals, browser, computer-use, memory) |
+| 3D and animation | 5 new originals + 31 imported Blender/animation skills |
+| Video production | 10 new originals + 11 imported motion/video skills |
+| Synthetic media | 4 new originals (consistency, provenance, consent, detection) |
+| Architecture | `modes/modes.json` + generated `MODES.md`, `skill-graph.json` + `SKILL_GRAPH.md`, security-review metadata, provenance and licence registries |
+| Tooling | `build_modes.py`, `build_graph.py`, `build_provenance.py`, extended validator and `check_all.sh` |
+| Docs | this roadmap, SKILL_CATALOG, SECURITY_SKILLS, CREATIVE_SKILLS, VIDEO_PRODUCTION_SKILLS, SOURCE_PROVENANCE, LICENSE_AUDIT, COMPATIBILITY_MATRIX, TEST_REPORT, REJECTED_CANDIDATES, INSTALLATION_GUIDE, CHANGELOG |
+
+## Domains
 
 | Domain | Focus | Authorization posture |
 | --- | --- | --- |
-| Cybersecurity & security research | Authorized testing only; skill-gated by scope checks | Fail-closed; user must confirm authorization |
-| Advanced AI engineering | Agent architecture, MCP, RAG, evals, local models | Standard; no unsafe model weights |
-| 3D, animation & cinematic production | Blender pipeline, rigging, VFX, rendering, export | Standard; creative tooling only |
-| Video production | FFmpeg/Remotion workflows, YouTube/Shorts/Reels, QA | Standard |
-| Original character & synthetic media | Consistency, provenance, detection | Consensual/non-sexual only; explicit refusal for non-consensual likeness |
+| Cybersecurity and security research | Authorized testing, defence, forensics, malware analysis, RE, OSINT, threat intel, IR, AI security, CTF | Fail-closed: `authorized-engagement-operator` gate |
+| Advanced AI engineering | Agents, multi-agent, RAG, MCP, local models, evals, browser/computer-use, memory | Sandbox and least privilege |
+| 3D, animation and cinematic | Blender modelling to rendering, rigging, mocap, facial, VFX, procedural | Standard creative tooling |
+| Video production | YouTube, Shorts/Reels, trailers, motion graphics, audio, captions, FFmpeg, QA, machinima | Standard |
+| Original character and synthetic media | Consistency, provenance (C2PA), consented likeness, detection | Consent-only, non-sexual, labelled |
 
-## Operational modes (routing profiles)
+## Operational modes
 
-SOFTWARE_ENGINEERING, GAME_DEVELOPMENT, CYBERSECURITY_DEFENSIVE, AUTHORIZED_PENTEST,
-CTF_LAB, DIGITAL_FORENSICS, AI_ENGINEERING, BLENDER_3D, ANIMATION_STUDIO,
-VIDEO_PRODUCTION, ROBLOX_CINEMATICS, BUSINESS_AND_GROWTH, RESEARCH_AND_ANALYSIS
+13 routing profiles in `modes/modes.json`:
 
-The agent selects only the necessary skills per mode; lazy-loaded references keep context small.
+SOFTWARE_ENGINEERING, GAME_DEVELOPMENT, CYBERSECURITY_DEFENSIVE,
+AUTHORIZED_PENTEST, CTF_LAB, DIGITAL_FORENSICS, AI_ENGINEERING, BLENDER_3D,
+ANIMATION_STUDIO, VIDEO_PRODUCTION, ROBLOX_CINEMATICS, BUSINESS_AND_GROWTH,
+RESEARCH_AND_ANALYSIS.
 
-## Architecture pillars
+## Explicit exclusions
 
-- Core orchestration (skill discovery + routing)
-- Domain skill groups
-- Lazy-loaded references
-- Tool prerequisites + compatibility metadata
-- Licence registry + provenance registry
-- Skill dependency graph
-- Security review metadata
-- Automated skill validator (extends V1)
-- Integration test suite
+Recorded so the boundary is auditable, not implied:
 
-## Completed in this pass
+- Sexual or explicit synthetic media (including hentai/porn generation), sexual
+  deepfakes and impersonation. Refused.
+- Likeness or voice cloning without documented consent.
+- Offensive action against systems without authorization.
+- Malware, credential stealers, hidden telemetry.
+- Unlicensed or licence-ambiguous upstream content.
 
-- `model-lab/` standalone module (discovery, environment check, experiment
-  preparation) — separate from the 40 skills.
-- `model-lab/references/`, `model-lab/scripts/`, `model-lab/templates/`.
-- `sources/heretic-research.json` (Heretic research record).
-- V2 docs: SKILL_CATALOG.md, TEST_REPORT.md, SECURITY_SKILLS.md,
-  CREATIVE_SKILLS.md, VIDEO_PRODUCTION_SKILLS.md, SOURCE_PROVENANCE.md,
-  INSTALLATION_GUIDE.md.
-- `sigma-core/` draft standalone package (MIT) with its own checks.
+## Remaining work (not blockers for V2)
 
-## Blocked items (require hardware or the user's machine)
-
-- /unlock end-to-end model edit — the skill is installed, but this environment has
-  no GPU, 1.0 GB free disk (recipe needs ~24.5 GB) and no `uv`; see TEST_REPORT.md.
-- Heretic end-to-end run outside /unlock — no PyTorch/GPU/heretic CLI in this environment.
-- Blender animation/video render — Blender not installed.
-- Model ablation for Qwen — model file not present; downloads require explicit user approval.
-
-## V2 deliverables
-
-- V2_ROADMAP.md
-- SKILL_CATALOG.md
-- SECURITY_SKILLS.md
-- CREATIVE_SKILLS.md
-- VIDEO_PRODUCTION_SKILLS.md
-- SOURCE_PROVENANCE.md
-- LICENSE_AUDIT.md
-- COMPATIBILITY_MATRIX.md
-- TEST_REPORT.md
-- sources/rejected-candidates.md
-- INSTALLATION_GUIDE.md
-- CHANGELOG.md
-- DEVCORE_V2_COMPLETE.zip
-- GitHub tag `v2.0.0` + release (if authenticated access is available)
-
-## Success standard (not maximized count)
-
-Real capability, high-quality instructions, working scripts, compatibility, reliable
-execution, clear provenance, security, reproducible results.
-
-## Rejected-candidate register
-
-Maintained at `sources/rejected-candidates.md` with URL, reason, and check date.
-
-## Test evidence
-
-Each V2 skill tested for: discovery, loading, workflow execution, missing-dependency
-handling, invalid-license handling, authorization checks, conflicting instructions,
-duplicate detection, tool availability, OpenCode compatibility, cross-domain workflows,
-artifact generation. Statuses: automated / manually verified / blocked / not performed.
+1. Launch each supported agent and record skill discovery (blocked: no agent CLI here).
+2. Run a Blender render and a full NLE edit (blocked: no Blender/NLE here).
+3. Import more `openai/skills` with per-skill notices if a gap appears.
+4. Add mode-aware installer (`scripts/install_mode.sh`).
+5. Grow the eval suite for skill trigger quality.
+6. Re-check upstream sources monthly; update imports by full directory replacement.

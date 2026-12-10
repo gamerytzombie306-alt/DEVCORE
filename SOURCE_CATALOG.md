@@ -4,9 +4,9 @@ Every source consulted for DEVCORE, with licence, maintenance signal,
 import decision and the reason. Generated from `sources/source-status.csv`
 by `scripts/build_catalog.py`.
 
-- Sources verified: **61** (2026-12-10)
-- Repositories imported from: **8**
-- Sources catalogued but not imported: **51**
+- Sources verified: **69** (2026-12-10)
+- Repositories imported from: **14**
+- Sources catalogued but not imported: **53**
 - Sources rejected: **2**
 
 Verification method: repository page HTTP status, default-branch commit
@@ -19,10 +19,16 @@ secondary signal only.
 | Repository | Licence | Skills imported | Last commit | Risk notes |
 | --- | --- | --- | --- | --- |
 | [AgriciDaniel/claude-seo](https://github.com/AgriciDaniel/claude-seo) | MIT | seo-audit | 2026-12-01 | MIT; per-skill LICENSE.txt present; no executables. |
+| [EL4CTEO/blender-skills](https://github.com/EL4CTEO/blender-skills) | MIT | 25 skills | 2026-12-07 | MIT; bpy scripts only run inside Blender. install/ scripts not imported. |
 | [Rwijngaarden/blender_skills](https://github.com/Rwijngaarden/blender_skills) | MIT | blender-core blender-game-optimization blender-export-pipelines | 2026-11-13 | MIT; imported skills ship small bpy helper scripts (not executed by DEVCORE). |
+| [VisualxIntelligence/motion-tools-and-skills](https://github.com/VisualxIntelligence/motion-tools-and-skills) | MIT | 6 skills | 2026-12-10 | MIT; 100 MB repo with heavy assets; only 6 small guide dirs imported. |
 | [addyosmani/agent-skills](https://github.com/addyosmani/agent-skills) | MIT | security-and-hardening performance-optimization | 2026-12-03 | MIT; reference-heavy, no executables. |
+| [aminghaseminia/blender-animation-skill](https://github.com/aminghaseminia/blender-animation-skill) | MIT | 5 skills | 2026-11-11 | MIT; requires Blender/Remotion/FFmpeg to execute (not installed here). |
+| [briiirussell/cybersecurity-skills](https://github.com/briiirussell/cybersecurity-skills) | MIT | 42 skills | 2026-11-18 | MIT; scripts only in examples/target (deliberately vulnerable demo app - never deploy). |
 | [coreyhaines31/marketingskills](https://github.com/coreyhaines31/marketingskills) | MIT | pricing | 2026-12-09 | MIT; includes evals.json and references; no executables. |
 | [gamedev-skills/awesome-gamedev-agent-skills](https://github.com/gamedev-skills/awesome-gamedev-agent-skills) | Apache-2.0 | roblox-networking game-feel | 2026-12-07 | Apache-2.0; includes executable references only as docs; no install scripts in imported skills. |
+| [kekurttel/pentest-skills](https://github.com/kekurttel/pentest-skills) | MIT | 7 skills | 2026-08-03 | MIT; upstream install.sh uses curl\|bash and was NOT imported or executed. Offensive payload examples for labs. |
+| [murrtada/bug-bounty-agent-skills](https://github.com/murrtada/bug-bounty-agent-skills) | MIT | 4 skills | 2026-09-27 | MIT; install.sh not imported. 3 skills rejected for missing frontmatter (bb-report, bb-verify, bb-handoff). |
 | [obra/superpowers](https://github.com/obra/superpowers) | MIT | systematic-debugging verification-before-completion | 2026-11-03 | MIT; includes shell helpers for debugging; not executed by DEVCORE. |
 | [phuryn/pm-skills](https://github.com/phuryn/pm-skills) | MIT | create-prd | 2026-11-08 | MIT; single SKILL.md, no dependencies. |
 | [promptadvisers/unlock](https://github.com/promptadvisers/unlock) | AGPL-3.0 | unlock | 2026-11-18 | AGPL-3.0 copyleft; keep LICENSE + attribution. Scripts edit local models via Heretic; no install hooks, no network calls beyond git clone of Heretic during setup. |
@@ -108,6 +114,7 @@ secondary signal only.
 
 | Repository | Licence | Last commit | Format | Why catalogued, not imported |
 | --- | --- | --- | --- | --- |
+| [clonn/awesome-agent-video-skills](https://github.com/clonn/awesome-agent-video-skills) | MIT | 2026-10-10 | experiments + scripts (no SKILL.md) | No SKILL.md files; not loadable as skills without conversion. |
 | [comfyanonymous/ComfyUI](https://github.com/comfyanonymous/ComfyUI) | GPL-3.0 | 2026-12-10 | Application | GPL application; run as a service, do not bundle. |
 | [FFmpeg/FFmpeg](https://github.com/FFmpeg/FFmpeg) | LGPL-2.1+ (GPL parts optional) | 2026-12-10 | CLI/media library | --enable-gpl changes the whole build to GPL. |
 | [processing/p5.js](https://github.com/processing/p5.js) | LGPL-2.1 | 2026-12-09 | JS creative coding library | LGPL file is license.txt (lowercase), not LICENSE. |
@@ -119,6 +126,7 @@ secondary signal only.
 | --- | --- | --- | --- | --- |
 | [aquasecurity/trivy](https://github.com/aquasecurity/trivy) | Apache-2.0 | 2026-12-09 | various |  |
 | [gitleaks/gitleaks](https://github.com/gitleaks/gitleaks) | MIT | 2026-10-23 | various |  |
+| [hardw00t/ai-security-arsenal](https://github.com/hardw00t/ai-security-arsenal) | none | 2026-04-19 | Agent Skills (SKILL.md + scripts) | No licence file: all rights reserved. Setup scripts download external tools. Not imported. |
 | [juice-shop/juice-shop](https://github.com/juice-shop/juice-shop) | MIT | 2026-12-08 | various |  |
 | [microsoft/playwright](https://github.com/microsoft/playwright) | Apache-2.0 | 2026-12-10 | various |  |
 | [pytest-dev/pytest](https://github.com/pytest-dev/pytest) | MIT | 2026-12-09 | various |  |
