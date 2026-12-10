@@ -56,8 +56,12 @@ else
 fi
 
 echo "==> Configuring repository"
-gh repo edit "$OWNER/$REPO_NAME" --description "$DESCRIPTION" \
-  --add-topic "$TOPICS" >/dev/null
+TOPIC_ARGS=()
+IFS=',' read -ra TOPIC_LIST <<< "$TOPICS"
+for t in "${TOPIC_LIST[@]}"; do
+  TOPIC_ARGS+=(--add-topic "$t")
+done
+gh repo edit "$OWNER/$REPO_NAME" --description "$DESCRIPTION" "${TOPIC_ARGS[@]}" >/dev/null
 
 if git rev-parse v0.1.0 >/dev/null 2>&1; then
   git push origin v0.1.0 || true
