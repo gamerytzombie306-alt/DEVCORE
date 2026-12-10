@@ -11,6 +11,20 @@ frontmatter (`metadata.devcore.version`).
   discovery, a disk/architecture pre-flight check and reproducible before/after
   experiment records (fingerprints, computed refusal rates, `verify`). AGPL-3.0-or-later;
   the original `unlock` stays byte-identical.
+- `unlock-plus` 2.0.0: hardware-aware model-behavior lab.
+  - New CLI (`scripts/unlock_plus.py`): `discover`, `diagnose`, `preflight`,
+    `benchmark`, `optimize`, `verify`, `report`, `record`, `compliance`,
+    `hardware`.
+  - New engines: `hardware.py` (RAM/disk/accelerator), `diagnostics.py`
+    (static refusal sources: config, chat template, tokenizer, generation,
+    runtime filter), `benchmark_engine.py` (categorized dataset, refusal
+    classification, instruction-following checks, metrics from recorded
+    responses), `compliance.py` (MAXIMUM_COMPLIANCE_MODE settings, contract,
+    style checks).
+  - `experiment_record.py`: output-checkpoint attachment, benchmark rows,
+    inference result and an evidence-gated verification status
+    (`NOT_STARTED` … `MODIFIED_AND_TESTED`); `UNCENSORED_VERIFIED` is refused.
+  - Benchmark dataset, compliance config and references; 84 offline tests.
 - Imported the real `unlock` skill from its official public repository
   [promptadvisers/unlock](https://github.com/promptadvisers/unlock) at commit
   `80da901353651f37031cada60ecd5a6acf31237a` (AGPL-3.0-or-later, Prompt Advisers /

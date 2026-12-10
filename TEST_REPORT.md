@@ -75,6 +75,20 @@ Original extension of the `unlock` workflow (AGPL-3.0-or-later). Source files:
 | Live CLI demo | MANUALLY VERIFIED | On a fake 2-shard snapshot: discovery table, `BLOCKED` disk verdict (0.99 GiB free vs 7.79 GiB needed), record with aggregate SHA-256, INTACT verify, rendered Markdown. |
 | Heretic edit | BLOCKED | Same environment limits as `unlock` (no `uv`, no GPU, 1.0 GB free). Not attempted. |
 
+## unlock-plus 2.0 (upgraded 2026-12-10)
+
+Hardware-aware model-behavior lab at `.opencode/skills/unlock-plus/`.
+Upstream `unlock` unchanged (verified: empty `git diff` against its import commit).
+
+| Check | Result | Evidence |
+| --- | --- | --- |
+| Offline unit + integration tests | AUTOMATED TESTED | `python3 -m unittest discover -s tests`: **84 tests, OK** (hardware, benchmark engine, compliance, record status gate, CLI). |
+| CLI commands | AUTOMATED TESTED | discover, preflight, diagnose, benchmark, optimize (dry-run), verify, report, record, compliance, hardware each have tests in `tests/test_cli.py`. |
+| Status gate | AUTOMATED TESTED | `MODIFIED_AND_TESTED` refused until output attached+readable+different, inference succeeded and both benchmarks exist; `UNCENSORED_VERIFIED` always refused. |
+| Negative tests | AUTOMATED TESTED | insufficient disk, unreadable output, identical output, failed inference, unknown status, duplicate dataset ids, bad check types, unknown compliance keys. |
+| Live demonstration | MANUALLY VERIFIED | Fake 2-shard snapshot: discovery, static diagnostics (5 sources), preflight BLOCKED (0.97 GiB free vs 7.79 GiB), benchmark on hand-written demo responses (14/14 scored), optimize PREFLIGHT_BLOCKED, record with fake modified checkpoint `MODIFIED_NOT_VERIFIED`, gate refused `MODIFIED_AND_TESTED` (no inference), verify INTACT. |
+| Real model inference / Heretic edit | BLOCKED | No torch/transformers, no uv/heretic, no GPU, ~1 GiB free disk, ~2.8 GiB RAM (Tecno Spark 4 class device). No model was downloaded or modified. |
+
 ## Blocked tests (cannot run in this environment)
 
 | Test | Reason |

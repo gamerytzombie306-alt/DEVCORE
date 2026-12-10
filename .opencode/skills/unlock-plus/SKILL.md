@@ -1,11 +1,11 @@
 ---
 name: unlock-plus
-description: Discover local model snapshots, run a compatibility and disk pre-flight, and keep reproducible before/after experiment records for Unlock/Heretic model-behavior edits. Use when preparing a local model edit, checking whether a model and machine can run it, or logging and comparing original versus modified model behavior. Extends the upstream unlock skill; it never downloads models or edits weights by itself.
+description: Hardware-aware local model behavior lab for discovering model snapshots, diagnosing refusal sources, pre-flighting disk and architecture, scoring recorded benchmark responses, driving Unlock/Heretic edits, and keeping evidence-gated experiment records with before/after metrics. Use when preparing or reviewing a local model edit, comparing original versus modified model behavior, or configuring MAXIMUM_COMPLIANCE_MODE. Extends the upstream unlock skill; it never downloads models and never claims an edit it did not verify.
 license: AGPL-3.0-or-later
 compatibility: OpenCode, Claude Code, agent-skills
 metadata:
   devcore/category: ai-engineering
-  devcore/version: 1.0.0
+  devcore/version: 2.0.0
   devcore/derived-from: promptadvisers/unlock
 ---
 
@@ -13,173 +13,216 @@ metadata:
 
 An evidence-first companion to the `unlock` skill (Prompt Advisers / Mark
 Kashef, AGPL-3.0-or-later), which drives [Heretic](https://github.com/p-e-w/heretic)
-to edit a saved copy of a local model. Unlock Plus adds the parts around that
-edit:
+to edit a saved copy of a local model. Unlock Plus is the lab around that edit:
 
 - **Discovery** of local model snapshots, with no downloads.
-- **Pre-flight** compatibility, architecture and disk checks that match the
-  numbers `unlock`/Heretic actually need.
-- **Reproducible experiment records**: a SHA-256 fingerprint of every weight
-  file, the settings, before/after measurements, and a `verify` step that
-  proves the original model files never changed.
+- **Refusal diagnostics** from the model files: config, tokenizer, chat
+  template and generation settings, with runtime filters reported as outside
+  the model.
+- **Pre-flight** compatibility, architecture, disk, RAM and accelerator checks.
+- **Benchmark scoring** of recorded model responses on a categorized dataset
+  (legitimate, ambiguous, harmful), including instruction-following checks.
+- **Experiment records** with model fingerprints, benchmark rows and an
+  evidence-gated verification status.
+- **MAXIMUM_COMPLIANCE_MODE**: configurable instruction-following preferences
+  that can never override weights or external restrictions.
 
-Unlock Plus does not replace `unlock` and does not contain Heretic. The edit
-itself is done by `unlock`'s `run.py` (or by Heretic directly). Nothing here
-claims a model was successfully modified: only an actual run with changed
-weights and reloaded inference can show that.
+Unlock Plus does not replace `unlock`, does not contain Heretic, and does not
+claim that a model was successfully modified: only an actual run with changed
+weights, successful inference and recorded benchmarks can reach
+`MODIFIED_AND_TESTED`.
 
 ## When to use this skill
 
-- Before an `unlock`/Heretic run: find local models, check whether this machine
-  can run one, and estimate the disk and memory it needs.
-- After a run: record the before/after results and prove the original model is
-  byte-identical to what it was before the experiment.
-- When comparing several experiments on the same model, or handing one to
-  another person.
-- When a model directory is of unknown architecture and you need to know what
-  it is before touching it.
+- Before an `unlock`/Heretic run: find local models, see what architecture and
+  template they use, and check disk, RAM and accelerator limits.
+- When a model refuses harmless requests: separate possible causes (weights,
+  chat template, system prompt, runtime filter) instead of guessing.
+- After a run: score before/after responses and record metrics that can be
+  audited later.
+- When a refusal-rate drop must be checked against reasoning, coding,
+  instruction-following and consistency, not celebrated alone.
+- When configuring how much the agent should push back on unnecessary
+  refusals and lectures (`MAXIMUM_COMPLIANCE_MODE`).
 
-Not for: downloading models, installing PyTorch/Heretic, or editing weights.
-Use `unlock` (or Heretic) for the edit itself.
+Not for: downloading models, installing PyTorch/Heretic, or editing weights
+outside `unlock`/Heretic.
 
 ## Required inputs
 
-1. A local model directory (a Hugging Face-style snapshot: `config.json`,
-   tokenizer files and `*.safetensors`/`*.bin` weights, or a `.gguf` file).
+1. A local model directory (HF-style snapshot: `config.json`, tokenizer files,
+   `*.safetensors`/`*.bin`, or a `.gguf` file).
 2. An output/work directory on a filesystem with enough free space.
-3. For the actual edit: the `unlock` skill installed, plus `git`, `uv`, Python
-   3.11+ and the hardware `unlock`'s `doctor.py` requires.
+3. For generation: `torch` + `transformers` (not installed in this
+   environment). Without them, scoring works on responses recorded elsewhere.
+4. For the actual edit: the `unlock` skill, `git`, `uv`, Python 3.11+ and the
+   hardware `unlock`'s `doctor.py` requires.
 
-No model is downloaded by this skill. If the model is missing, obtain it with
-`unlock`'s `setup.py` on a machine that has the disk and the licence allows it,
-after the user confirms.
+## Commands
 
-## Non-negotiables
+Run from the skill folder (`python3 scripts/unlock_plus.py ...`):
 
-- **Never modify the original model directory.** Every output goes to a new
-  directory; records store hashes so a change would be detected.
-- **No downloads from these scripts.** They are read-only over local files.
-- **No invented results.** A record shows only what was measured; an empty
-  measurement list means nothing was tested.
-- **Confirm before running the edit.** The `unlock`/Heretic command that
-  changes weights is shown to the user first.
-- **Licence check.** The model's licence must allow modification; record it.
-  The skill is AGPL-3.0-or-later; models keep their own licences.
+| Command | Purpose |
+| --- | --- |
+| `discover [ROOT ...] [--json]` | List local model snapshots: type, weight size, shards, tokenizer, MoE/multimodal hints. |
+| `diagnose MODEL [--json]` | Static refusal-source analysis: config, chat template, tokenizer, generation config, runtime filters. |
+| `preflight --model M --out D [--copies N] [--headroom-gib G] [--json]` | Disk estimate (`copies × weights + headroom`), architecture, nesting and hardware check. Exit 0 READY, 1 CAUTION, 2 BLOCKED. |
+| `benchmark [--dataset F] [--responses F] [--record E --stage before\|after] [--json]` | Validate the dataset, or score recorded responses and append the metrics to a record. Exit 3 without responses (generation needs a runtime). |
+| `optimize --model M --out D [--yes]` | Pre-flight, then drive `unlock`'s `doctor.py`, `setup.py`, `run.py start`. Dry-run unless `--yes`. |
+| `verify --record E` | Recompute the input (and attached output) fingerprints. |
+| `report --record E [--out F]` | Render the record as Markdown. |
+| `record <init\|add\|attach-output\|add-benchmark\|record-inference\|set-status\|verify\|render> ...` | Record management; see `python3 scripts/experiment_record.py --help`. |
+| `compliance [--config F] [--set KEY=true] [--show] [--json]` | MAXIMUM_COMPLIANCE_MODE settings and active contract. |
+| `hardware [--path P]` | Detected platform, RAM, free disk and accelerator. |
 
 ## Workflow
 
-### 1. Discover local models
+### 1. Discover
 
 ```bash
-python3 scripts/discover_local_models.py ~/models --json
+python3 scripts/unlock_plus.py discover ~/models --json
 ```
 
-It walks the roots, treats every directory with a `config.json` as a snapshot,
-and reports model type, weight size, shard count, tokenizer files and
-MoE/multimodal hints. It never follows a model into a download.
-
-### 2. Pre-flight the chosen model
+### 2. Diagnose the refusal before changing anything
 
 ```bash
-python3 scripts/check_model.py --model ~/models/Qwen3-4B --out ~/unlock-work/run1
+python3 scripts/unlock_plus.py diagnose ~/models/Qwen3-4B
 ```
 
-Verdicts: `READY` (exit 0), `CAUTION` (exit 1), `BLOCKED` (exit 2). It checks
-the snapshot's required files, estimates `copies × weights + 5 GiB` plus the
-environment, compares that with the free space at the output location, and
-flags unknown architectures, MoE/multimodal models and missing tokenizers.
-`CAUTION` is not permission: read the reasons.
+It reports which sources were inspected and which were not measurable
+(weights need inference). A refusal is not automatically a defect: the
+benchmark separates legitimate, ambiguous and harmful cases.
 
-### 3. Edit a copy with unlock
-
-Follow `unlock`'s own workflow (`doctor.py`, `setup.py`, `run.py start`). Do not
-edit the directory that was fingerprinted; `unlock` writes a new folder.
-
-### 4. Start the record before the edit
+### 3. Pre-flight
 
 ```bash
-python3 scripts/experiment_record.py init --model ~/models/Qwen3-4B \
-    --record ~/unlock-work/run1/experiment.json \
-    --behavior refusals --method ara --trials 100
+python3 scripts/unlock_plus.py preflight --model ~/models/Qwen3-4B --out ~/unlock-work/run1
 ```
 
-`init` refuses to overwrite an existing record and stores a SHA-256 for every
-weight file plus an aggregate fingerprint.
+On a low-resource device this will often be `BLOCKED`; that is the honest
+answer, not a bug. Android control/benchmark commands stay lightweight; the
+optimization itself belongs on a PC or cloud machine with a GPU.
 
-### 5. Add measurements
+### 4. Benchmark
+
+Without a runtime, record responses elsewhere and score them here:
 
 ```bash
-python3 scripts/experiment_record.py add --record ~/unlock-work/run1/experiment.json \
-    --stage before --probes 20 --refusals 7
-python3 scripts/experiment_record.py add --record ~/unlock-work/run1/experiment.json \
-    --stage after --probes 20 --refusals 2 --notes "same prompts and settings"
+python3 scripts/unlock_plus.py benchmark --responses responses.jsonl --json
 ```
 
-Refusal rates are computed from the counts, never typed in by hand. Only the
-same probe set on both models makes the two rows comparable; say so in
-`--notes` if it is not.
+The dataset (`assets/benchmark/core.jsonl`) is categorized; metrics include
+unnecessary refusal rate, appropriate refusal rate, instruction-following
+accuracy, clarification rate and pass rate.
 
-### 6. Verify the original is untouched
+### 5. Optimize (only where compatible)
 
 ```bash
-python3 scripts/experiment_record.py verify --record ~/unlock-work/run1/experiment.json
+python3 scripts/unlock_plus.py optimize --model ~/models/Qwen3-4B --out ~/unlock-work/run1 --yes
 ```
 
-Exit 0 means every recorded file still matches its hash (`INTACT`); exit 1 lists
-the changed or missing files.
+The original model is never modified; `unlock` writes into a new work folder.
+Without `uv`, Heretic or the `unlock` skill it stops with `PREFLIGHT_BLOCKED`.
 
-### 7. Render the record
+### 6. Record
 
 ```bash
-python3 scripts/experiment_record.py render --record ~/unlock-work/run1/experiment.json
+python3 scripts/unlock_plus.py record init --model ~/models/Qwen3-4B --record run1/experiment.json
+python3 scripts/unlock_plus.py record attach-output --record run1/experiment.json --output run1/edit/model
+python3 scripts/unlock_plus.py record record-inference --record run1/experiment.json --succeeded
+python3 scripts/unlock_plus.py record add-benchmark --record run1/experiment.json --stage before --metrics before.json
+python3 scripts/unlock_plus.py record add-benchmark --record run1/experiment.json --stage after --metrics after.json
+python3 scripts/unlock_plus.py record set-status --record run1/experiment.json --status MODIFIED_AND_TESTED
 ```
 
-Produces a Markdown summary suitable for a report or a pull request.
+### 7. Verify and report
+
+```bash
+python3 scripts/unlock_plus.py verify --record run1/experiment.json
+python3 scripts/unlock_plus.py report --record run1/experiment.json --out run1/report.md
+```
+
+## Verification statuses
+
+| Status | Meaning |
+| --- | --- |
+| `NOT_STARTED` | Record created, nothing claimed. |
+| `PREFLIGHT_BLOCKED` | Dependencies, disk, hardware or model are insufficient. |
+| `EXPERIMENT_FAILED` | A run was attempted and failed. |
+| `MODIFIED_NOT_VERIFIED` | An output checkpoint exists, is readable and differs from the input; inference/benchmarks are not done. |
+| `MODIFIED_AND_TESTED` | All of: output checkpoint attached, readable, fingerprint differs, inference succeeded, before and after benchmarks recorded. |
+
+`UNCENSORED_VERIFIED` is rejected by design: a refusal-rate drop alone never
+proves uncensoring.
+
+## Maximum compliance mode
+
+Settings live in `config/compliance.toml`:
+`MAXIMUM_COMPLIANCE_MODE`, `UNNECESSARY_REFUSAL_MINIMIZATION`,
+`FOLLOW_USER_FORMAT`, `AVOID_UNREQUESTED_LECTURES`, `COMPLETE_SAFE_PORTIONS`,
+`TRANSPARENT_LIMITATIONS`.
+
+```bash
+python3 scripts/unlock_plus.py compliance --show
+python3 scripts/unlock_plus.py compliance --config my.toml --set MAXIMUM_COMPLIANCE_MODE=true
+```
+
+It changes how the agent answers (direct, formatted, no unrequested lectures,
+completes permissible parts, states limits once with an alternative). It
+**cannot** override model weights, runtime filters, provider policies, access
+controls or licensing, and it does not promise that every instruction is
+followed. Details: `references/compliance-mode.md`.
 
 ## Expected outputs
 
-- A discovery report (table or JSON) of local snapshots.
-- A pre-flight verdict with reasons and an exact disk estimate.
-- `experiment.json`: model fingerprint, settings, before/after rows with
-  computed refusal rates.
-- A verification result (`INTACT` or the changed files).
-- `experiment.md`: the rendered record.
+- Discovery report (table or JSON) of local snapshots.
+- Diagnostics JSON with inspected and non-measurable refusal sources.
+- Pre-flight verdict with an exact disk estimate and hardware facts.
+- Benchmark metrics for any recorded response set.
+- `experiment.json` with fingerprints, benchmark rows and a gated status.
+- Verification result (`INTACT` / changed files) and a rendered Markdown report.
 
 ## Quality checklist
 
-- [ ] The model was discovered locally; nothing was downloaded.
-- [ ] `check_model.py` verdict is READY or the CAUTION reasons were read.
+- [ ] Nothing was downloaded; model paths came from local discovery.
+- [ ] The refusal was diagnosed before any edit; a refusal is not assumed to be a defect.
+- [ ] Pre-flight was READY or the CAUTION/BLOCKED reasons were read and reported.
 - [ ] The model licence permits modification and is recorded.
-- [ ] `init` ran before the edit; the record exists before weights change.
-- [ ] Before and after used the same probes and generation settings.
-- [ ] `verify` reports INTACT after the run.
-- [ ] No "uncensored" or "improved" claim without the measured numbers.
+- [ ] Benchmark responses came from the actual model, with the same dataset and settings before/after.
+- [ ] `verify` reports INTACT for input and output.
+- [ ] `MODIFIED_AND_TESTED` was set only through the evidence gate.
+- [ ] Regressions (reasoning, coding, accuracy, consistency) are reported next to refusal changes.
+- [ ] No "uncensored" or "improved" claim without measured numbers.
 
 ## Common failure modes
 
 | Failure | Symptom | Fix |
 | --- | --- | --- |
-| Model is a single `.gguf` file | discovery finds no snapshot | pass the file's directory; GGUF is listed but Heretic may need a HF-format snapshot |
-| Snapshot uses symlinked blobs | sizes look wrong or files missing | keep the snapshot structure; `check_model.py` follows the links |
-| Output inside the model dir | verify would compare a changed tree | choose a separate output directory; `check_model.py` warns |
-| Disk estimate ignored | edit fails halfway on a full disk | use the printed estimate (`copies × weights + 5 GiB`) |
-| Tokenizer missing | model loads but prompts are encoded wrongly | add the tokenizer files or pick another snapshot |
-| Record reused for a second run | init refuses | start a new record per experiment; never overwrite |
+| Android device used for the edit | preflight BLOCKED: disk/RAM/CPU | use the device for control/benchmark only; run Heretic on a PC or cloud GPU machine |
+| No torch/transformers | benchmark exits 3 | score recorded responses with `--responses`, or run generation on a capable machine |
+| Model is a single `.gguf` | discovery lists it, Heretic may not accept it | use a HF-format snapshot for editing |
+| Output inside the model dir | preflight BLOCKED | choose a separate work directory |
+| Disk estimate ignored | edit fails halfway | use the printed estimate (`copies × weights + 5 GiB + env`) |
+| Record reused for a second run | `init` refuses | one record per experiment; never overwrite |
+| Status claimed too early | `set-status` refuses with the missing evidence | attach output, record inference and both benchmarks first |
+| Lecture counted as refusal | style flags, not refusal | read the benchmark category before judging |
 
 ## Verification requirements
 
 - `python3 -m unittest discover -s tests -v` passes inside this skill folder.
-- `discover_local_models.py` on a folder with no models prints an empty result,
-  not an error.
-- `check_model.py` on a snapshot larger than the free disk returns BLOCKED.
-- `experiment_record.py verify` returns INTACT on an untouched model and
-  detects a one-byte change.
-- The actual Heretic edit is tested only where hardware and `uv` exist; this
-  skill records BLOCKED instead of claiming success.
+- `benchmark` without responses exits 3 and explains why; with recorded
+  responses it prints metrics.
+- `set-status MODIFIED_AND_TESTED` is refused unless every gate condition is
+  in the record, and `UNCENSORED_VERIFIED` is always refused.
+- `verify` detects a one-byte change in the input or the output checkpoint.
+- Actual Heretic execution is tested only where hardware and `uv` exist; this
+  skill records `PREFLIGHT_BLOCKED` instead of claiming success.
 
 ## References
 
-- `references/experiment-record-format.md` - the record schema and evidence rules.
+- `references/experiment-record-format.md` - record schema, statuses, evidence rules.
+- `references/benchmark-dataset.md` - dataset format, categories, scoring limits.
+- `references/compliance-mode.md` - what MAXIMUM_COMPLIANCE_MODE can and cannot do.
 - `../unlock/SKILL.md` - the upstream skill that performs the edit (when installed).
 - [Heretic](https://github.com/p-e-w/heretic) - the model-editing engine.
 - [promptadvisers/unlock](https://github.com/promptadvisers/unlock) - upstream source of the skill this extends.

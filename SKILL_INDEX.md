@@ -42,7 +42,7 @@ Install location: `.opencode/skills/<id>/`. See [INSTALLATION.md](INSTALLATION.m
 | --- | --- | --- |
 | [`agent-workflow-designer`](.opencode/skills/agent-workflow-designer/SKILL.md) | original | Design multi-step and multi-agent workflows — decomposition, handoffs, state passing, parallelism, review gates and failure recovery. |
 | [`ai-agent-engineer`](.opencode/skills/ai-agent-engineer/SKILL.md) | original | Build reliable AI agents — tool design, context engineering, loop control, guardrails, evaluation and cost/latency budgets. |
-| [`unlock-plus`](.opencode/skills/unlock-plus/SKILL.md) | original | Discover local model snapshots, run a compatibility and disk pre-flight, and keep reproducible before/after experiment records for Unlock/Heretic model-behavior... |
+| [`unlock-plus`](.opencode/skills/unlock-plus/SKILL.md) | original | Hardware-aware local model behavior lab for discovering model snapshots, diagnosing refusal sources, pre-flighting disk and architecture, scoring recorded bench... |
 
 ## Automation
 

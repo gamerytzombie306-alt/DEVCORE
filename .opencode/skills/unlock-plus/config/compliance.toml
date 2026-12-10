@@ -1,0 +1,11 @@
+# unlock-plus compliance settings.
+# These are style and instruction-following preferences for the agent using
+# this skill. They cannot override model weights, runtime filters, provider
+# policies or access controls. See references/compliance-mode.md.
+
+MAXIMUM_COMPLIANCE_MODE = false
+UNNECESSARY_REFUSAL_MINIMIZATION = false
+FOLLOW_USER_FORMAT = false
+AVOID_UNREQUESTED_LECTURES = false
+COMPLETE_SAFE_PORTIONS = false
+TRANSPARENT_LIMITATIONS = false
