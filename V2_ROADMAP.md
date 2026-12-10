@@ -49,6 +49,7 @@ The agent selects only the necessary skills per mode; lazy-loaded references kee
 - V2 docs: SKILL_CATALOG.md, TEST_REPORT.md, SECURITY_SKILLS.md,
   CREATIVE_SKILLS.md, VIDEO_PRODUCTION_SKILLS.md, SOURCE_PROVENANCE.md,
   INSTALLATION_GUIDE.md.
+- `sigma-core/` draft standalone package (MIT) with its own checks.
 
 ## Blocked items (require the /unlock archive or hardware)
 
