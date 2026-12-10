@@ -237,4 +237,4 @@ see [LICENSES.md](LICENSES.md) and `licenses/`.
 | Validation tooling and self-tests | VALIDATED — 371 tests passed (see [TEST_REPORT.md](TEST_REPORT.md)) |
 | Video workflow execution test | EXECUTED with FFmpeg 9.1 (see TEST_REPORT) |
 | Blender / wireless / malware-lab execution | BLOCKED — tools not available in the build environment |
-| GitHub publication | **PUBLISHED (V1)**; V2 release tagged `v2.0.0` |
+| GitHub publication | **PUBLISHED** - <https://github.com/gamerytzombie306-alt/DEVCORE> · [V2.0.0 release](https://github.com/gamerytzombie306-alt/DEVCORE/releases/tag/v2.0.0) |
